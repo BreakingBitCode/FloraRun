@@ -4,6 +4,8 @@
 
 ## 1. Goal
 
+Repository: https://github.com/BreakingBitCode/FloraRun (`origin`, branch `main`).
+
 Set up the `FloraRun` project **directly in this folder** (`BreakingBitCode/FloraRun`, no nested
 `FloraRun/FloraRun`) with:
 

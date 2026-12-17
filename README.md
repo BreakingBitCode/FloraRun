@@ -10,6 +10,8 @@ _Corre donde todo florece._
 Más información del evento en [`docs/event.md`](docs/event.md) y paleta de marca en
 [`docs/brand-colors.md`](docs/brand-colors.md).
 
+Repositorio: https://github.com/BreakingBitCode/FloraRun
+
 ## Requisitos
 
 - Node **22.23.4** (`nvm use`)

@@ -4,6 +4,14 @@
   "version": "0.0.1",
   "private": true,
   "description": "Web oficial de FloraRun Cieza 2027 — Corre donde todo florece.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BreakingBitCode/FloraRun.git"
+  },
+  "homepage": "https://github.com/BreakingBitCode/FloraRun#readme",
+  "bugs": {
+    "url": "https://github.com/BreakingBitCode/FloraRun/issues"
+  },
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22.23.4 <23"
