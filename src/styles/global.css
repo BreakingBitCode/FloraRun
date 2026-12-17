@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Brand palette extracted from the poster — see docs/brand-colors.md */
+@theme {
+  --color-flora-magenta: #fb0568;
+  --color-flora-magenta-dark: #df0a51;
+  --color-flora-pink: #f16483;
+  --color-flora-rose: #f39199;
+  --color-flora-blush: #fcb7b7;
+  --color-flora-petal: #fcdfdb;
+  --color-flora-ink: #040405;
+  --color-flora-earth: #492923;
+  --color-flora-sky: #8fc6f1;
+  --color-flora-mountain: #3579bd;
+  --color-flora-slate: #617592;
+  --color-flora-cream: #fbf2ee;
+  --color-flora-white: #f9f8fc;
+}

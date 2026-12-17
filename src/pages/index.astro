@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Modalities from "../components/Modalities.astro";
+import { EVENT, formatEventDate } from "../lib/event";
+---
+
+<Layout title={`${EVENT.name} · ${EVENT.tagline}`}>
+  <main class="mx-auto flex max-w-4xl flex-col items-center gap-10 px-6 py-16 text-center">
+    <header>
+      <p class="text-sm tracking-[0.3em] uppercase">I Carrera/Ruta de la Floración Cieza</p>
+      <h1 class="text-flora-magenta mt-4 text-6xl font-black tracking-tight uppercase sm:text-8xl">
+        Flora<span class="text-flora-ink">Run</span>
+      </h1>
+      <p class="mt-4 text-2xl italic">{EVENT.tagline}</p>
+    </header>
+
+    <p class="text-lg">
+      <time datetime={EVENT.date.toISOString()} class="font-semibold capitalize">
+        {formatEventDate(EVENT.date)}
+      </time>
+      · {EVENT.location}
+    </p>
+
+    <Modalities modalities={EVENT.modalities} />
+
+    <a
+      href={EVENT.registrationUrl}
+      class="bg-flora-magenta-dark hover:bg-flora-magenta rounded-full px-8 py-4 text-lg font-bold text-white uppercase transition-colors"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Inscríbete
+    </a>
+  </main>
+</Layout>

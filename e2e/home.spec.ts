@@ -1,0 +1,25 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Home", () => {
+  test("shows the race name, date and registration link", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page).toHaveTitle(/FloraRun Cieza 2027/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/FloraRun/i);
+    await expect(page.getByText("21 de febrero de 2027")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Inscríbete" })).toHaveAttribute(
+      "href",
+      /alcanzatumeta\.es/,
+    );
+  });
+
+  test("applies the Tailwind brand colour", async ({ page }) => {
+    await page.goto("/");
+    const color = await page
+      .getByRole("heading", { level: 1 })
+      .evaluate((el) => getComputedStyle(el).color);
+    // flora-magenta = #fb0568
+    expect(color).toBe("rgb(251, 5, 104)");
+  });
+});

@@ -1,0 +1,45 @@
+export interface Modality {
+  name: string;
+  distanceKm: number;
+  kind: "carrera" | "senderismo";
+  description: string;
+}
+
+export const EVENT = {
+  name: "FloraRun Cieza 2027",
+  tagline: "Corre donde todo florece",
+  edition: 1,
+  /** Domingo 21 de febrero de 2027, hora peninsular (CET). */
+  date: new Date("2027-02-21T09:00:00+01:00"),
+  location: "Paraje El Horno, Cieza",
+  registrationUrl: "https://www.alcanzatumeta.es/inscrip-previa.php?id=1291432",
+  social: "@floraruncieza",
+  modalities: [
+    { name: "Carrera 5K", distanceKm: 5, kind: "carrera", description: "De pura naturaleza" },
+    { name: "Carrera 10K", distanceKm: 10, kind: "carrera", description: "De pura naturaleza" },
+    {
+      name: "Senderismo 5K",
+      distanceKm: 5,
+      kind: "senderismo",
+      description: "Con paradas interpretativas",
+    },
+  ] satisfies Modality[],
+} as const;
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+/** Whole days left until `target` (0 once the day has arrived or passed). */
+export function daysUntil(target: Date, now: Date = new Date()): number {
+  return Math.max(0, Math.ceil((target.getTime() - now.getTime()) / MS_PER_DAY));
+}
+
+/** Formats a date in Spanish, e.g. "domingo, 21 de febrero de 2027". */
+export function formatEventDate(date: Date): string {
+  return new Intl.DateTimeFormat("es-ES", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Madrid",
+  }).format(date);
+}

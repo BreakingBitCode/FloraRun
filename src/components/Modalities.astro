@@ -1,0 +1,18 @@
+---
+import type { Modality } from "../lib/event";
+
+interface Props {
+  modalities: readonly Modality[];
+}
+
+const { modalities } = Astro.props;
+---
+
+<ul class="grid gap-4 sm:grid-cols-3">
+  {modalities.map((modality) => (
+    <li class="rounded-2xl bg-white/80 p-6 text-center shadow-sm">
+      <h3 class="text-flora-magenta-dark text-2xl font-bold uppercase">{modality.name}</h3>
+      <p class="text-flora-ink mt-2 text-sm tracking-wide uppercase">{modality.description}</p>
+    </li>
+  ))}
+</ul>
