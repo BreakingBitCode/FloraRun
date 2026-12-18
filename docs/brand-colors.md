@@ -24,5 +24,9 @@ Typography hints from the poster: brush/hand-lettered display font for the logo 
 clean geometric sans-serif (uppercase, wide tracking) for info blocks ("CIEZA PARAJE EL HORNO",
 "5K Y 10K").
 
+**Chosen for the website:** Big Shoulders Display (700/900, uppercase headings and numbers) and
+Barlow (400/600, body). Both are self-hosted through the Astro Fonts API (see `astro.config.mjs`),
+so no request goes to Google. The poster's brush lettering is not used as a webfont.
+
 Accessibility note: `#FB0568` on white is ~3.9:1 contrast — fine for large headings/buttons with
 bold text, use `flora-magenta-dark` or `flora-ink` for small body text.
