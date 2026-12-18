@@ -26,7 +26,9 @@ const holes = [
           aria-hidden="true"
         />
       ))}
-      <p class="text-sm font-semibold tracking-[0.3em] uppercase">{modality.kind}</p>
+      <p class="text-sm font-semibold tracking-[0.3em] uppercase" aria-hidden="true">
+        {modality.kind}
+      </p>
       <p class="font-display text-9xl leading-none font-black" aria-hidden="true">
         {modality.distanceKm}K
       </p>
