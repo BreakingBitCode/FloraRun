@@ -16,3 +16,9 @@
   --color-flora-cream: #fbf2ee;
   --color-flora-white: #f9f8fc;
 }
+
+/* Typography: Big Shoulders Display (headings) + Barlow (body), registered in astro.config.mjs */
+@theme inline {
+  --font-display: var(--font-big-shoulders);
+  --font-sans: var(--font-barlow);
+}
