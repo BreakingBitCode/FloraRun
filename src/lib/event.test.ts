@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EVENT, daysUntil, formatEventDate } from "./event";
+import { EVENT, countdownState, daysLabel, daysUntil, formatEventDate } from "./event";
 
 describe("daysUntil", () => {
   it("counts the whole days left until the race", () => {
@@ -12,6 +12,42 @@ describe("daysUntil", () => {
 
   it("never returns negative numbers", () => {
     expect(daysUntil(EVENT.date, new Date("2027-03-01T00:00:00+01:00"))).toBe(0);
+  });
+});
+
+describe("countdownState", () => {
+  it("counts days while the race is still ahead", () => {
+    expect(countdownState(EVENT.date, new Date("2027-02-14T09:00:00+01:00"))).toEqual({
+      phase: "upcoming",
+      days: 7,
+    });
+  });
+
+  it("is still upcoming the evening before", () => {
+    expect(countdownState(EVENT.date, new Date("2027-02-20T23:30:00+01:00")).phase).toBe(
+      "upcoming",
+    );
+  });
+
+  it.each(["2027-02-21T00:30:00+01:00", "2027-02-21T12:00:00+01:00", "2027-02-21T23:30:00+01:00"])(
+    "is today at any time of the race day (%s)",
+    (now) => {
+      expect(countdownState(EVENT.date, new Date(now)).phase).toBe("today");
+    },
+  );
+
+  it("is past from the next day on", () => {
+    expect(countdownState(EVENT.date, new Date("2027-02-22T00:30:00+01:00")).phase).toBe("past");
+  });
+});
+
+describe("daysLabel", () => {
+  it("uses the singular only for one day", () => {
+    expect(daysLabel(1)).toBe("día");
+  });
+
+  it.each([0, 2, 65])("uses the plural for %i", (days) => {
+    expect(daysLabel(days)).toBe("días");
   });
 });
 

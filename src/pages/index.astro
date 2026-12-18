@@ -1,35 +1,60 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import Countdown from "../components/Countdown.astro";
 import Modalities from "../components/Modalities.astro";
+import poster from "../../docs/florarun-2027-poster.png";
 import { EVENT, formatEventDate } from "../lib/event";
 ---
 
 <Layout title={`${EVENT.name} · ${EVENT.tagline}`}>
-  <main class="mx-auto flex max-w-4xl flex-col items-center gap-10 px-6 py-16 text-center">
-    <header>
-      <p class="text-sm tracking-[0.3em] uppercase">I Carrera/Ruta de la Floración Cieza</p>
-      <h1 class="text-flora-magenta mt-4 text-6xl font-black tracking-tight uppercase sm:text-8xl">
-        Flora<span class="text-flora-ink">Run</span>
-      </h1>
-      <p class="mt-4 text-2xl italic">{EVENT.tagline}</p>
-    </header>
+  <main>
+    <section class="mx-auto grid max-w-6xl md:grid-cols-[2fr_1fr]">
+      <div class="px-5 py-10 sm:py-16">
+        <p class="text-flora-blush font-semibold tracking-[0.2em] uppercase">
+          <time datetime={EVENT.date.toISOString()}>{formatEventDate(EVENT.date)}</time>
+        </p>
+        <h1 class="font-display text-flora-magenta mt-4 text-[27vw] leading-[0.82] font-black uppercase md:text-[11rem]">
+          Flora<span class="block text-white">Run</span>
+        </h1>
+        <p class="font-display mt-6 text-3xl font-bold uppercase sm:text-4xl">{EVENT.tagline}</p>
+        <p class="text-flora-petal mt-2">I Carrera/Ruta de la Floración Cieza · {EVENT.location}</p>
 
-    <p class="text-lg">
-      <time datetime={EVENT.date.toISOString()} class="font-semibold capitalize">
-        {formatEventDate(EVENT.date)}
-      </time>
-      · {EVENT.location}
-    </p>
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+          <a
+            href={EVENT.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-flora-magenta-dark font-display hover:bg-flora-magenta px-10 py-4 text-2xl font-black uppercase transition-colors"
+          >
+            Inscríbete →
+          </a>
+          <Countdown target={EVENT.date} />
+        </div>
+      </div>
 
-    <Modalities modalities={EVENT.modalities} />
+      <div class="relative mx-auto h-104 w-52 overflow-hidden md:h-auto md:w-full md:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
+        <Image
+          src={poster}
+          alt="Piernas de una persona corriendo entre ramas en flor"
+          width={745}
+          class="absolute top-0 left-0 h-[115%] w-auto max-w-none"
+          loading="eager"
+        />
+        <div class="from-flora-ink absolute inset-y-0 right-0 w-2/5 bg-linear-to-l to-transparent"></div>
+      </div>
+    </section>
 
-    <a
-      href={EVENT.registrationUrl}
-      class="bg-flora-magenta-dark hover:bg-flora-magenta rounded-full px-8 py-4 text-lg font-bold text-white uppercase transition-colors"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Inscríbete
-    </a>
+    <section class="bg-flora-magenta-dark">
+      <div class="mx-auto max-w-6xl px-5 py-14">
+        <h2 class="font-display text-5xl font-black uppercase">Elige tu dorsal</h2>
+        <div class="mt-8">
+          <Modalities modalities={EVENT.modalities} />
+        </div>
+        <p class="mt-10 text-sm">
+          Organiza {EVENT.organizer} · {EVENT.social}
+        </p>
+      </div>
+    </section>
   </main>
 </Layout>

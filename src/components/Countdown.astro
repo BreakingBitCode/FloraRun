@@ -1,0 +1,71 @@
+---
+import { countdownState, daysLabel } from "../lib/event";
+
+interface Props {
+  /** Moment the countdown runs to. */
+  target: Date;
+  /** Extra classes for the wrapper. */
+  class?: string;
+}
+
+const { target, class: className } = Astro.props;
+const state = countdownState(target);
+const days = state.phase === "upcoming" ? state.days : 0;
+---
+
+<p
+  data-countdown
+  data-target={target.toISOString()}
+  class:list={["flex items-center gap-3", className]}
+  hidden={state.phase === "past"}
+>
+  <span
+    data-countdown-upcoming
+    hidden={state.phase !== "upcoming"}
+    class="font-display text-6xl font-black tabular-nums"
+  >
+    <span data-countdown-number>{days}</span>
+  </span>
+  <span
+    data-countdown-upcoming
+    hidden={state.phase !== "upcoming"}
+    class="text-sm leading-tight tracking-widest uppercase"
+  >
+    <span data-countdown-unit>{daysLabel(days)}</span> para
+    <br />
+    la salida
+  </span>
+  <span
+    data-countdown-today
+    hidden={state.phase !== "today"}
+    class="font-display text-4xl leading-none font-black uppercase"
+  >
+    ¡Hoy es la carrera!
+  </span>
+</p>
+
+<script>
+  import { countdownState, daysLabel } from "../lib/event";
+
+  // The page is static, so refresh the build-time state in the browser.
+  for (const node of document.querySelectorAll<HTMLElement>("[data-countdown]")) {
+    const target = node.dataset.target;
+    if (!target) continue;
+
+    const state = countdownState(new Date(target));
+    node.hidden = state.phase === "past";
+    for (const part of node.querySelectorAll<HTMLElement>("[data-countdown-upcoming]")) {
+      part.hidden = state.phase !== "upcoming";
+    }
+    for (const part of node.querySelectorAll<HTMLElement>("[data-countdown-today]")) {
+      part.hidden = state.phase !== "today";
+    }
+
+    if (state.phase === "upcoming") {
+      const number = node.querySelector("[data-countdown-number]");
+      const unit = node.querySelector("[data-countdown-unit]");
+      if (number) number.textContent = String(state.days);
+      if (unit) unit.textContent = daysLabel(state.days);
+    }
+  }
+</script>
