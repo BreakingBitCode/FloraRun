@@ -33,22 +33,39 @@ test.describe("Home", () => {
     ]);
   });
 
-  test("shows a numeric countdown to the race day", async ({ page }) => {
+  test("counts the days left until the race", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2027-02-11T10:00:00+01:00"));
     await page.goto("/");
 
-    await expect(page.locator("[data-countdown-number]")).toHaveText(/^\d+$/);
+    await expect(page.locator("[data-countdown-number]")).toHaveText("10");
+    await expect(page.locator("[data-countdown-today]")).toBeHidden();
+  });
+
+  test("announces the race day instead of a number", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2027-02-21T12:00:00+01:00"));
+    await page.goto("/");
+
+    await expect(page.getByText("¡Hoy es la carrera!")).toBeVisible();
+    await expect(page.locator("[data-countdown-number]")).toBeHidden();
+  });
+
+  test("hides the countdown after the race", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2027-03-01T10:00:00+01:00"));
+    await page.goto("/");
+
+    await expect(page.locator("[data-countdown]")).toBeHidden();
   });
 
   test("loads everything from our own domain", async ({ page, baseURL }) => {
+    const origin = new URL(baseURL ?? "http://localhost:4321").origin;
     const external: string[] = [];
     page.on("request", (request) => {
-      if (!request.url().startsWith(baseURL!) && !request.url().startsWith("data:")) {
-        external.push(request.url());
-      }
+      const url = new URL(request.url());
+      if (url.protocol !== "data:" && url.origin !== origin) external.push(request.url());
     });
 
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto("/", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
 
     expect(external).toEqual([]);
   });
@@ -56,10 +73,21 @@ test.describe("Home", () => {
   test("renders the heading with the self-hosted display font", async ({ page }) => {
     await page.goto("/");
 
-    const loaded = await page.evaluate(async () => {
+    // Astro registers the family with a content hash (e.g. "Big Shoulders Display-1a2b3c").
+    const result = await page.evaluate(async () => {
       await document.fonts.ready;
-      return document.fonts.check('900 16px "Big Shoulders Display"');
+      const isDisplayFamily = (name: string) => /^"?Big Shoulders Display-[0-9a-f]+"?$/.test(name);
+      const faces = [...document.fonts].filter((face) => isDisplayFamily(face.family));
+      const h1Family = getComputedStyle(document.querySelector("h1")!).fontFamily;
+      return {
+        registered: faces.length,
+        loaded: faces.some((face) => face.status === "loaded"),
+        h1UsesIt: isDisplayFamily(h1Family.split(",")[0]!.trim()),
+      };
     });
-    expect(loaded).toBe(true);
+
+    expect(result.registered).toBeGreaterThan(0);
+    expect(result.loaded).toBe(true);
+    expect(result.h1UsesIt).toBe(true);
   });
 });
