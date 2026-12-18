@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EVENT, daysUntil, formatEventDate } from "./event";
+import { EVENT, daysLabel, daysUntil, formatEventDate } from "./event";
 
 describe("daysUntil", () => {
   it("counts the whole days left until the race", () => {
@@ -12,6 +12,16 @@ describe("daysUntil", () => {
 
   it("never returns negative numbers", () => {
     expect(daysUntil(EVENT.date, new Date("2027-03-01T00:00:00+01:00"))).toBe(0);
+  });
+});
+
+describe("daysLabel", () => {
+  it("uses the singular only for one day", () => {
+    expect(daysLabel(1)).toBe("día");
+  });
+
+  it.each([0, 2, 65])("uses the plural for %i", (days) => {
+    expect(daysLabel(days)).toBe("días");
   });
 });
 

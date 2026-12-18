@@ -14,6 +14,7 @@ export const EVENT = {
   location: "Paraje El Horno, Cieza",
   registrationUrl: "https://www.alcanzatumeta.es/inscrip-previa.php?id=1291432",
   social: "@floraruncieza",
+  organizer: "Los Alamines",
   modalities: [
     { name: "Carrera 5K", distanceKm: 5, kind: "carrera", description: "De pura naturaleza" },
     { name: "Carrera 10K", distanceKm: 10, kind: "carrera", description: "De pura naturaleza" },
@@ -31,6 +32,11 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 /** Whole days left until `target` (0 once the day has arrived or passed). */
 export function daysUntil(target: Date, now: Date = new Date()): number {
   return Math.max(0, Math.ceil((target.getTime() - now.getTime()) / MS_PER_DAY));
+}
+
+/** Spanish unit for a day count: "día" for 1, "días" otherwise. */
+export function daysLabel(days: number): "día" | "días" {
+  return days === 1 ? "día" : "días";
 }
 
 /** Formats a date in Spanish, e.g. "domingo, 21 de febrero de 2027". */
