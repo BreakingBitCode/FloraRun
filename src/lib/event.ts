@@ -34,6 +34,20 @@ export function daysUntil(target: Date, now: Date = new Date()): number {
   return Math.max(0, Math.ceil((target.getTime() - now.getTime()) / MS_PER_DAY));
 }
 
+/** What the countdown shows: days left, the race day itself, or nothing once it is over. */
+export type CountdownState = { phase: "upcoming"; days: number } | { phase: "today" | "past" };
+
+const madridDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" });
+
+/** Countdown phase for `target`, comparing calendar days in Madrid time. */
+export function countdownState(target: Date, now: Date = new Date()): CountdownState {
+  const today = madridDay.format(now);
+  const raceDay = madridDay.format(target);
+  if (today === raceDay) return { phase: "today" };
+  if (today > raceDay) return { phase: "past" };
+  return { phase: "upcoming", days: daysUntil(target, now) };
+}
+
 /** Spanish unit for a day count: "día" for 1, "días" otherwise. */
 export function daysLabel(days: number): "día" | "días" {
   return days === 1 ? "día" : "días";
