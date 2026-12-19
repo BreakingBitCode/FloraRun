@@ -1,0 +1,4 @@
+# Local Worker values: copy to .dev.vars. This is Cloudflare's test secret (always passes).
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_TO=test@example.com
+TURNSTILE_HOSTNAMES=example.com

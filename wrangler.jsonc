@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flora-run",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    // Everything else is served straight from dist/ without running the Worker.
+    "run_worker_first": ["/api/*"],
+  },
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "CONTACT_FROM": "web@florarun.es",
+    "TURNSTILE_HOSTNAMES": "florarun.es,www.florarun.es",
+  },
+  // Set with `wrangler secret put <NAME>`; locally they come from .dev.vars.
+  "secrets": { "required": ["TURNSTILE_SECRET_KEY", "CONTACT_TO"] },
+}
