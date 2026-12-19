@@ -39,6 +39,7 @@ describe("contact worker", () => {
       .mockImplementation(async () => Response.json({ success: true, hostname: "florarun.es" }));
     vi.stubGlobal("fetch", siteverify);
     vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -112,6 +113,18 @@ describe("contact worker", () => {
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ ok: false, error: "captcha" });
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("logs why a token was rejected, without the token or the visitor's data", async () => {
+    siteverify.mockImplementation(async () =>
+      Response.json({ success: false, "error-codes": ["invalid-input-secret"] }),
+    );
+
+    await post({ ...valid, token: "private-token" });
+
+    const logged = JSON.stringify(vi.mocked(console.warn).mock.calls);
+    expect(logged).toContain("invalid-input-secret");
+    expect(logged).not.toMatch(/private-token|Ana|example\.com|parking/);
   });
 
   it("reports a failed email", async () => {

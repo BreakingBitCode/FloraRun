@@ -22,6 +22,12 @@ export interface Env {
   CONTACT_TO: string;
 }
 
+interface SiteverifyResult {
+  success?: boolean;
+  hostname?: string;
+  "error-codes"?: string[];
+}
+
 function fail(status: number, error: string, extra: object = {}): Response {
   return Response.json({ ok: false, error, ...extra }, { status });
 }
@@ -47,9 +53,16 @@ async function isHuman(token: unknown, ip: string | null, env: Env): Promise<boo
       body,
       signal: AbortSignal.timeout(10_000),
     });
-    const result = (await response.json()) as { success?: boolean; hostname?: string };
+    const result = (await response.json()) as SiteverifyResult;
     const allowed = env.TURNSTILE_HOSTNAMES.split(",").map((host) => host.trim());
-    return result.success === true && allowed.includes(result.hostname ?? "");
+    if (result.success === true && allowed.includes(result.hostname ?? "")) return true;
+
+    // Tells a wrong secret or hostname from a real bot. Never log the token or the visitor's data.
+    console.warn("Turnstile rejected", {
+      errorCodes: result["error-codes"],
+      hostname: result.hostname,
+    });
+    return false;
   } catch (error) {
     console.error("Turnstile verification failed", error);
     return false;

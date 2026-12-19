@@ -3,6 +3,8 @@
   "name": "flora-run",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-16",
+  // Keeps the Worker's logs, such as the reason of a rejected Turnstile check.
+  "observability": { "enabled": true },
   "assets": {
     "directory": "./dist/",
     "binding": "ASSETS",
