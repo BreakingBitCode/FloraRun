@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Static (SSG) Astro site for **FloraRun Cieza 2027**, a 5K/10K trail race + 5K interpretive hike on
+Static (SSG) Astro site, hosted on Cloudflare Workers, for **FloraRun Cieza 2027**, a 5K/10K trail race + 5K interpretive hike on
 21 Feb 2027 at Paraje El Horno, Cieza. **UI language: Spanish** (`<html lang="es">`); code,
 comments and commit messages in English. Event facts: `docs/event.md`. Poster:
 `docs/florarun-2027-poster.png`. Brand palette: `docs/brand-colors.md` → Tailwind `@theme`
@@ -33,6 +33,13 @@ tokens (`flora-*`) in `src/styles/global.css`. Event data lives in `src/lib/even
   Container API). E2E: `e2e/*.spec.ts`, Chromium only, against `build` + `preview`.
 - Playwright's webServer uses `astro preview --ignore-lock`: Astro 7 auto-backgrounds
   dev/preview when it detects an agent, which makes Playwright think the server died.
+- Contact form: `src/components/ContactForm.astro` posts to `/api/contact`, handled by the Cloudflare
+  Worker in `src/worker/index.ts` (config in `wrangler.jsonc`). It verifies Turnstile and sends the
+  email; `src/lib/contact.ts` holds the validation shared by both sides.
+- `pnpm dev` and `pnpm preview` do **not** serve `/api/contact`: use `pnpm dev:worker` (port 8787,
+  simulated email). E2E tests mock both the API and Turnstile.
+- The repo is public: `TURNSTILE_SECRET_KEY` and `CONTACT_TO` (the destination address) are Worker
+  secrets. Never write them in a committed file. `pnpm run deploy` goes to production: ask first.
 - Pre-commit hook (Husky + lint-staged) runs ESLint --fix + Prettier on staged files.
 
 ## Before finishing a task

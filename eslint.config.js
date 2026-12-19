@@ -10,6 +10,7 @@ export default defineConfig(
   globalIgnores([
     "dist/",
     ".astro/",
+    ".wrangler/",
     "node_modules/",
     "coverage/",
     "playwright-report/",
