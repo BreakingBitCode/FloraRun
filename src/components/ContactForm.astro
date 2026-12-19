@@ -1,0 +1,319 @@
+---
+import { CONTACT_LIMITS } from "../lib/contact";
+
+interface Props {
+  /** Public Cloudflare Turnstile site key. */
+  siteKey: string;
+  /** Social account offered when the form can't be used, with the @. */
+  social: string;
+}
+
+const { siteKey, social } = Astro.props;
+
+// Safety-pin holes at the four corners, like the modality bibs.
+const holes = [
+  "top-2.5 left-2.5",
+  "top-2.5 right-2.5",
+  "bottom-2.5 left-2.5",
+  "right-2.5 bottom-2.5",
+];
+
+const label = "text-sm font-semibold tracking-widest uppercase";
+const input =
+  "border-flora-ink aria-invalid:border-flora-magenta-dark focus-visible:outline-flora-magenta-dark mt-2 block w-full border-2 bg-white px-3 py-2.5 text-base focus-visible:outline-3 focus-visible:outline-offset-2";
+const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
+---
+
+<form
+  data-contact-form
+  data-site-key={siteKey}
+  data-social={social}
+  method="post"
+  action="/api/contact"
+  class="text-flora-ink relative bg-white px-4 py-10 sm:px-10"
+>
+  {holes.map((position) => (
+    <span class:list={["bg-flora-ink absolute size-3 rounded-full", position]} aria-hidden="true" />
+  ))}
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="contact-name" class={label}>
+        Nombre
+      </label>
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        maxlength={CONTACT_LIMITS.name.max}
+        aria-describedby="contact-name-error"
+        class={input}
+      />
+      <p id="contact-name-error" class={error} hidden></p>
+    </div>
+    <div>
+      <label for="contact-email" class={label}>
+        Email
+      </label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength={CONTACT_LIMITS.email.max}
+        aria-describedby="contact-email-error"
+        class={input}
+      />
+      <p id="contact-email-error" class={error} hidden></p>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="contact-message" class={label}>
+        Descripción
+      </label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="6"
+        required
+        maxlength={CONTACT_LIMITS.message.max}
+        aria-describedby="contact-message-error"
+        class={input}
+      ></textarea>
+      <p id="contact-message-error" class={error} hidden></p>
+    </div>
+  </div>
+
+  <!-- The height is reserved so the page doesn't jump when the widget loads. -->
+  <div data-contact-captcha class="mt-6 min-h-[65px] sm:max-w-xs"></div>
+
+  <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+    <button
+      type="submit"
+      class="bg-flora-magenta-dark font-display hover:bg-flora-magenta focus-visible:outline-flora-ink cursor-pointer px-10 py-4 text-2xl font-black text-white uppercase transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 aria-disabled:cursor-wait aria-disabled:opacity-60"
+    >
+      Enviar →
+    </button>
+    <p
+      data-contact-status
+      role="status"
+      class="data-[kind=error]:text-flora-magenta-dark flex-1 basis-64 font-semibold"
+    ></p>
+  </div>
+
+  <p class="mt-6 text-sm">Usaremos tus datos solo para responder a tu consulta.</p>
+  <noscript>
+    <p class="mt-4 font-semibold">
+      Activa JavaScript para usar el formulario o escríbenos a {social}.
+    </p>
+  </noscript>
+</form>
+
+<script>
+  import { validateContact, type ContactErrors } from "../lib/contact";
+
+  interface TurnstileOptions {
+    sitekey: string;
+    language: string;
+    theme: "light";
+    size: "flexible" | "compact";
+    callback: (token: string) => void;
+    "expired-callback": () => void;
+    "error-callback": () => boolean;
+  }
+
+  interface TurnstileApi {
+    render(container: HTMLElement, options: TurnstileOptions): string;
+    reset(widgetId: string): void;
+  }
+
+  const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  const FIELDS = ["name", "email", "message"] as const;
+  /** Narrowest container that fits Turnstile's normal widget. */
+  const MIN_WIDGET_WIDTH = 300;
+
+  function loadTurnstile(): Promise<TurnstileApi> {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = TURNSTILE_URL;
+      script.async = true;
+      script.onload = () => {
+        const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
+        if (api) resolve(api);
+        else reject(new Error("Turnstile is not available"));
+      };
+      script.onerror = () => {
+        script.remove();
+        reject(new Error("Turnstile could not be loaded"));
+      };
+      document.head.append(script);
+    });
+  }
+
+  function setUpForm(form: HTMLFormElement) {
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const status = form.querySelector<HTMLElement>("[data-contact-status]")!;
+    const captcha = form.querySelector<HTMLElement>("[data-contact-captcha]")!;
+    const buttonText = button.textContent;
+
+    const messages = {
+      sent: "¡Mensaje enviado! Te responderemos por email.",
+      send: `No hemos podido enviar tu mensaje. Inténtalo de nuevo o escríbenos a ${form.dataset.social}.`,
+      captcha: `No hemos podido comprobar que no eres un robot. Inténtalo de nuevo o escríbenos a ${form.dataset.social}.`,
+      waiting: "Espera a que termine la comprobación de seguridad.",
+    };
+
+    let turnstile: TurnstileApi | undefined;
+    let widgetId: string | undefined;
+    let token = "";
+    let captchaState: "idle" | "loading" | "ready" | "failed" = "idle";
+    let sending = false;
+
+    function showStatus(text: string, kind: "error" | "info" = "error") {
+      status.dataset.kind = kind;
+      status.textContent = text;
+    }
+
+    function showErrors(errors: ContactErrors) {
+      let firstInvalid: HTMLElement | undefined;
+      for (const name of FIELDS) {
+        const field = form.querySelector<HTMLElement>(`[name=${name}]`)!;
+        const message = errors[name];
+        const error = document.getElementById(`${field.id}-error`)!;
+        error.textContent = message ?? "";
+        error.hidden = !message;
+        if (message) {
+          field.setAttribute("aria-invalid", "true");
+          firstInvalid ??= field;
+        } else {
+          field.removeAttribute("aria-invalid");
+        }
+      }
+      firstInvalid?.focus();
+    }
+
+    function captchaFailed() {
+      token = "";
+      captchaState = "failed";
+      showStatus(messages.captcha);
+    }
+
+    /** Loads the widget the first time, and starts a new check if the last one failed. */
+    async function startCaptcha() {
+      if (captchaState === "loading" || captchaState === "ready") return;
+      captchaState = "loading";
+      try {
+        turnstile ??= await loadTurnstile();
+        if (widgetId !== undefined) {
+          turnstile.reset(widgetId);
+          return;
+        }
+        widgetId = turnstile.render(captcha, {
+          sitekey: form.dataset.siteKey!,
+          language: "es",
+          theme: "light",
+          size: captcha.clientWidth < MIN_WIDGET_WIDTH ? "compact" : "flexible",
+          callback: (value) => {
+            // Clears only messages about the widget itself: a rejection from the server must stay.
+            if (captchaState === "failed" || status.textContent === messages.waiting) {
+              showStatus("", "info");
+            }
+            token = value;
+            captchaState = "ready";
+          },
+          "expired-callback": () => {
+            // Turnstile starts a new check by itself.
+            token = "";
+            captchaState = "loading";
+          },
+          "error-callback": () => {
+            captchaFailed();
+            return true;
+          },
+        });
+      } catch {
+        captchaFailed();
+      }
+    }
+
+    /** Each token works only once, so every request needs a new check. */
+    function renewCaptcha() {
+      token = "";
+      captchaState = "idle";
+      void startCaptcha();
+    }
+
+    async function send(body: object) {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (response.ok) {
+        form.reset();
+        showStatus(messages.sent, "info");
+        return;
+      }
+      const result = (await response.json()) as { error?: string; fields?: ContactErrors };
+      if (result.error === "invalid" && result.fields) {
+        showStatus("", "info");
+        showErrors(result.fields);
+      } else {
+        showStatus(result.error === "captcha" ? messages.captcha : messages.send);
+      }
+    }
+
+    // The script shows its own errors in Spanish, next to each field.
+    form.noValidate = true;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sending) return;
+
+      const result = validateContact(Object.fromEntries(new FormData(form)));
+      showErrors(result.ok ? {} : result.errors);
+      if (!result.ok) {
+        showStatus("", "info");
+        return;
+      }
+
+      if (!token) {
+        showStatus(messages.waiting, "info");
+        void startCaptcha();
+        return;
+      }
+
+      sending = true;
+      // Not `disabled`, which would drop the keyboard focus.
+      button.setAttribute("aria-disabled", "true");
+      button.textContent = "Enviando…";
+      showStatus("", "info");
+      try {
+        await send({ ...result.data, token });
+      } catch {
+        showStatus(messages.send);
+      } finally {
+        sending = false;
+        button.removeAttribute("aria-disabled");
+        button.textContent = buttonText;
+        renewCaptcha();
+      }
+    });
+
+    // Nothing is requested from Cloudflare until the visitor gets near the form.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        void startCaptcha();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(form);
+    form.addEventListener("focusin", () => void startCaptcha(), { once: true });
+  }
+
+  document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach(setUpForm);
+</script>
