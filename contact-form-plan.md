@@ -152,6 +152,7 @@ Browser                             Worker (/api/contact)          Cloudflare
      "name": "flora-run",
      "main": "src/worker/index.ts",
      "compatibility_date": "2026-12-16",
+     "observability": { "enabled": true },
      "assets": {
        "directory": "./dist/",
        "binding": "ASSETS",
@@ -305,6 +306,12 @@ export interface Env {
   CONTACT_TO: string;
 }
 
+interface SiteverifyResult {
+  success?: boolean;
+  hostname?: string;
+  "error-codes"?: string[];
+}
+
 function fail(status: number, error: string, extra: object = {}): Response {
   return Response.json({ ok: false, error, ...extra }, { status });
 }
@@ -330,9 +337,16 @@ async function isHuman(token: unknown, ip: string | null, env: Env): Promise<boo
       body,
       signal: AbortSignal.timeout(10_000),
     });
-    const result = (await response.json()) as { success?: boolean; hostname?: string };
+    const result = (await response.json()) as SiteverifyResult;
     const allowed = env.TURNSTILE_HOSTNAMES.split(",").map((host) => host.trim());
-    return result.success === true && allowed.includes(result.hostname ?? "");
+    if (result.success === true && allowed.includes(result.hostname ?? "")) return true;
+
+    // Tells a wrong secret or hostname from a real bot. Never log the token or the visitor's data.
+    console.warn("Turnstile rejected", {
+      errorCodes: result["error-codes"],
+      hostname: result.hostname,
+    });
+    return false;
   } catch (error) {
     console.error("Turnstile verification failed", error);
     return false;
@@ -412,7 +426,8 @@ Create `src/components/ContactForm.astro`, with a `siteKey` prop.
 | Success         | ¡Mensaje enviado! Te responderemos por email.                                        |
 | Send failure    | No hemos podido enviar tu mensaje. Inténtalo de nuevo o escríbenos a @floraruncieza. |
 | Robot check     | No hemos podido comprobar que no eres un robot. Inténtalo de nuevo.                  |
-| Check not ready | Espera a que termine la comprobación de seguridad.                                   |
+| Check not ready | Completa la comprobación de seguridad y pulsa «Enviar» de nuevo.                     |
+| Check finished  | Comprobación completada. Ya puedes pulsar «Enviar».                                  |
 | No JavaScript   | Activa JavaScript para usar el formulario o escríbenos a @floraruncieza.             |
 | Privacy (draft) | Usaremos tus datos solo para responder a tu consulta.                                |
 
@@ -433,7 +448,7 @@ Create `src/components/ContactForm.astro`, with a `siteKey` prop.
    in its callback and clear it when it expires or fails.
 3. On submit, set `novalidate` behaviour from the script and run `validateContact()`. Show the errors
    and stop if there are any.
-4. Without a token, show "Espera a que termine la comprobación de seguridad".
+4. Without a token, show "Completa la comprobación de seguridad y pulsa «Enviar» de nuevo", and say when it is done.
 5. Disable the button, show "Enviando…" and send the JSON with `fetch`.
 6. On success, clear the form. On failure, **keep what the visitor typed** and show the right message.
 7. Always call `turnstile.reset()` afterwards, because the token has been used.
@@ -455,7 +470,7 @@ links between inputs and errors, the site key, and the status region.
      <h2 class="font-display text-5xl font-black uppercase">¿Tienes dudas?</h2>
      <p class="text-flora-petal mt-2">Escríbenos y te respondemos por email.</p>
      <div class="mt-8">
-       <ContactForm siteKey={siteKey} />
+       <ContactForm siteKey={siteKey} social={EVENT.social} />
      </div>
    </section>
    ```
@@ -464,7 +479,7 @@ links between inputs and errors, the site key, and the status region.
    without any setup:
 
    ```ts
-   const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA";
+   const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
    ```
 
 Existing E2E tests limit the new markup: don't add any `<h3>`, a second "Inscríbete" link, or the race

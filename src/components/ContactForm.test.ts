@@ -36,7 +36,12 @@ describe("ContactForm", () => {
     expect(html).toMatch(/<p[^>]*data-contact-status[^>]*role="status"/);
   });
 
-  it("offers the social account without JavaScript", () => {
+  it("can't be sent until the script is ready", () => {
+    expect(html).toMatch(/<button[^>]*type="submit"[^>]*\sdisabled/);
+  });
+
+  it("offers the social account without JavaScript, before the fields", () => {
+    expect(html.indexOf("<noscript>")).toBeLessThan(html.indexOf("<input"));
     expect(html).toMatch(/<noscript>[\s\S]*@floraruncieza[\s\S]*<\/noscript>/);
   });
 });

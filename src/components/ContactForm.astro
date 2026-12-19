@@ -36,6 +36,12 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
     <span class:list={["bg-flora-ink absolute size-3 rounded-full", position]} aria-hidden="true" />
   ))}
 
+  <noscript>
+    <p class="mb-6 font-semibold">
+      Activa JavaScript para usar el formulario o escríbenos a {social}.
+    </p>
+  </noscript>
+
   <div class="grid gap-6 sm:grid-cols-2">
     <div>
       <label for="contact-name" class={label}>
@@ -89,10 +95,12 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
   <!-- The height is reserved so the page doesn't jump when the widget loads. -->
   <div data-contact-captcha class="mt-6 min-h-[65px] sm:max-w-xs"></div>
 
+  <!-- The script enables the button: the form can't be sent without it. -->
   <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
     <button
       type="submit"
-      class="bg-flora-magenta-dark font-display hover:bg-flora-magenta focus-visible:outline-flora-ink cursor-pointer px-10 py-4 text-2xl font-black text-white uppercase transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 aria-disabled:cursor-wait aria-disabled:opacity-60"
+      disabled
+      class="bg-flora-magenta-dark font-display hover:bg-flora-magenta focus-visible:outline-flora-ink cursor-pointer px-10 py-4 text-2xl font-black text-white uppercase transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-60 aria-disabled:cursor-wait aria-disabled:opacity-60"
     >
       Enviar →
     </button>
@@ -104,11 +112,6 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
   </div>
 
   <p class="mt-6 text-sm">Usaremos tus datos solo para responder a tu consulta.</p>
-  <noscript>
-    <p class="mt-4 font-semibold">
-      Activa JavaScript para usar el formulario o escríbenos a {social}.
-    </p>
-  </noscript>
 </form>
 
 <script>
@@ -162,7 +165,8 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
       sent: "¡Mensaje enviado! Te responderemos por email.",
       send: `No hemos podido enviar tu mensaje. Inténtalo de nuevo o escríbenos a ${form.dataset.social}.`,
       captcha: `No hemos podido comprobar que no eres un robot. Inténtalo de nuevo o escríbenos a ${form.dataset.social}.`,
-      waiting: "Espera a que termine la comprobación de seguridad.",
+      waiting: "Completa la comprobación de seguridad y pulsa «Enviar» de nuevo.",
+      ready: "Comprobación completada. Ya puedes pulsar «Enviar».",
     };
 
     let turnstile: TurnstileApi | undefined;
@@ -197,7 +201,8 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
     function captchaFailed() {
       token = "";
       captchaState = "failed";
-      showStatus(messages.captcha);
+      // The check that follows a sent message must not make it look like it failed.
+      if (status.textContent !== messages.sent) showStatus(messages.captcha);
     }
 
     /** Loads the widget the first time, and starts a new check if the last one failed. */
@@ -216,8 +221,10 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
           theme: "light",
           size: captcha.clientWidth < MIN_WIDGET_WIDTH ? "compact" : "flexible",
           callback: (value) => {
-            // Clears only messages about the widget itself: a rejection from the server must stay.
-            if (captchaState === "failed" || status.textContent === messages.waiting) {
+            // Replaces only messages about the widget itself: the result of a request must stay.
+            if (status.textContent === messages.waiting) {
+              showStatus(messages.ready, "info");
+            } else if (captchaState === "failed" && status.textContent === messages.captcha) {
               showStatus("", "info");
             }
             token = value;
@@ -313,6 +320,7 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
     );
     observer.observe(form);
     form.addEventListener("focusin", () => void startCaptcha(), { once: true });
+    button.disabled = false;
   }
 
   document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach(setUpForm);
