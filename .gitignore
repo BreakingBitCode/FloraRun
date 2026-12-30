@@ -33,3 +33,6 @@ playwright-report/
 test-results/
 blob-report/
 playwright/.cache/
+
+# organisers' dossier: may contain personal data, never publish
+docs/Dosier Flora run.pdf
