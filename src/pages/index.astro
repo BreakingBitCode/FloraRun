@@ -3,6 +3,7 @@ import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Countdown from "../components/Countdown.astro";
 import Modalities from "../components/Modalities.astro";
+import Routes from "../components/Routes.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Footer from "../components/Footer.astro";
 import poster from "../../docs/florarun-2027-poster.png";
@@ -62,6 +63,15 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000000000000
         <h2 class="font-display text-5xl font-black uppercase">Elige tu dorsal</h2>
         <div class="mt-8">
           <Modalities modalities={EVENT.modalities} />
+        </div>
+      </div>
+    </section>
+
+    <section id="recorridos" class="bg-flora-cream text-flora-ink">
+      <div class="mx-auto max-w-6xl px-5 py-14">
+        <h2 class="font-display text-5xl font-black uppercase">Recorridos</h2>
+        <div class="mt-4">
+          <Routes modalities={EVENT.modalities} startArea={EVENT.startArea} />
         </div>
       </div>
     </section>

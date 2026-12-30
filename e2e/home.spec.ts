@@ -26,11 +26,27 @@ test.describe("Home", () => {
   test("lists the three modalities", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 3 })).toHaveText([
+    const bibs = page.locator("section", {
+      has: page.getByRole("heading", { name: "Elige tu dorsal" }),
+    });
+    await expect(bibs.getByRole("heading", { level: 3 })).toHaveText([
       "Carrera 5K",
       "Carrera 10K",
       "Senderismo 5K",
     ]);
+  });
+
+  test("describes each route and where it starts", async ({ page }) => {
+    await page.goto("/");
+    const routes = page.locator("#recorridos");
+
+    await expect(routes.getByRole("heading", { level: 2 })).toHaveText("Recorridos");
+    await expect(routes.getByRole("heading", { level: 3 })).toHaveText([
+      "Carrera 5K",
+      "Carrera 10K",
+      "Senderismo 5K",
+    ]);
+    await expect(routes).toContainText("Salida y meta en el Área Recreativa de El Horno.");
   });
 
   test("counts the days left until the race", async ({ page }) => {

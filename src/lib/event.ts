@@ -3,6 +3,8 @@ export interface Modality {
   distanceKm: number;
   kind: "carrera" | "senderismo";
   description: string;
+  /** Where the route goes. */
+  route: string;
   /** Local start time, "HH:MM". */
   startTime: string;
 }
@@ -21,6 +23,8 @@ export const EVENT = {
   venue: VENUE,
   town: TOWN,
   location: `${VENUE}, ${TOWN}`,
+  /** Start and finish line of the three routes. */
+  startArea: "Área Recreativa de El Horno",
   registrationUrl: "https://www.alcanzatumeta.es/inscrip-previa.php?id=1291432",
   social: "@floraruncieza",
   organizer: "Los Alamines",
@@ -30,6 +34,7 @@ export const EVENT = {
       distanceKm: 5,
       kind: "carrera",
       description: "De pura naturaleza",
+      route: "Distancia accesible y rápida entre campos en flor.",
       startTime: "10:15",
     },
     {
@@ -37,6 +42,7 @@ export const EVENT = {
       distanceKm: 10,
       kind: "carrera",
       description: "De pura naturaleza",
+      route: "Caminos agrícolas, el margen del río Segura y miradores.",
       startTime: "10:00",
     },
     {
@@ -44,6 +50,8 @@ export const EVENT = {
       distanceKm: 5,
       kind: "senderismo",
       description: "Con paradas interpretativas",
+      route:
+        "Sin competición, con paradas sobre la agricultura local, el ciclo de los frutales y el patrimonio natural.",
       startTime: "10:20",
     },
   ] satisfies Modality[],

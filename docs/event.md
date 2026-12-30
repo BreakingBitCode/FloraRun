@@ -12,10 +12,20 @@
 | Fecha         | Domingo, 21 de febrero de 2027                                                                               |
 | Salidas       | 10K a las 10:00 · 5K a las 10:15 · Senderismo a las 10:20                                                    |
 | Lugar         | Paraje El Horno, Cieza (Murcia)                                                                              |
+| Salida y meta | Área Recreativa de El Horno                                                                                  |
 | Modalidades   | Carrera 5K · Carrera 10K ("de pura naturaleza") · Senderismo interpretativo 5K (con paradas interpretativas) |
 | Inscripciones | https://www.alcanzatumeta.es/inscrip-previa.php?id=1291432                                                   |
 | Redes         | Instagram y Facebook: `@floraruncieza`                                                                       |
 | Organiza      | Los Alamines                                                                                                 |
+
+## Recorridos
+
+- **10K:** caminos agrícolas, el margen del río Segura y miradores.
+- **5K:** distancia accesible y rápida entre campos en flor.
+- **Senderismo 5K:** sin competición, con paradas sobre la agricultura local, el ciclo de los frutales
+  y el patrimonio natural.
+
+Los recorridos pueden sufrir pequeños cambios que decida la organización.
 
 ## Texto promocional 1
 

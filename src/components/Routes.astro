@@ -1,0 +1,27 @@
+---
+import type { Modality } from "../lib/event";
+
+interface Props {
+  /** Race and hike options, one description each. */
+  modalities: readonly Modality[];
+  /** Start and finish line, shared by every route. */
+  startArea: string;
+}
+
+const { modalities, startArea } = Astro.props;
+---
+
+<p class="text-lg font-semibold">Salida y meta en el {startArea}.</p>
+
+<ul class="mt-8 grid gap-8 md:grid-cols-3">
+  {modalities.map((modality) => (
+    <li class="border-flora-magenta border-t-4 pt-4">
+      <h3 class="font-display text-3xl font-black uppercase">{modality.name}</h3>
+      <p class="mt-2">{modality.route}</p>
+    </li>
+  ))}
+</ul>
+
+<p class="mt-8 text-sm">
+  Los recorridos pueden sufrir pequeños cambios que decida la organización.
+</p>
