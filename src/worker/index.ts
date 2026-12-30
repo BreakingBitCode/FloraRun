@@ -82,6 +82,10 @@ async function sendEmail({ name, email, message }: ContactData, env: Env): Promi
 async function handleContact(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return fail(405, "method");
 
+  // Turns a declared oversized body away before reading it; the header can be absent.
+  if (Number(request.headers.get("Content-Length")) > MAX_BODY_LENGTH) {
+    return fail(413, "too-large");
+  }
   const raw = await request.text();
   if (raw.length > MAX_BODY_LENGTH) return fail(413, "too-large");
 

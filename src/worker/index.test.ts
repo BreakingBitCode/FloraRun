@@ -81,6 +81,13 @@ describe("contact worker", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it("rejects a declared huge body before reading it", async () => {
+    const response = await post(valid, { "Content-Length": "20001" });
+
+    expect(response.status).toBe(413);
+    expect(siteverify).not.toHaveBeenCalled();
+  });
+
   it("only accepts POST", async () => {
     const response = await worker.fetch(new Request("https://florarun.es/api/contact"), env);
 
