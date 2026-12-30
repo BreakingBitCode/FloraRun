@@ -7,13 +7,20 @@ export interface Modality {
   startTime: string;
 }
 
+/** First start, Madrid time. Kept as text so search engines get the local offset. */
+const FIRST_START = "2027-02-21T10:00:00+01:00";
+const VENUE = "Paraje El Horno";
+const TOWN = "Cieza";
+
 export const EVENT = {
   name: "FloraRun Cieza 2027",
   tagline: "Corre donde todo florece",
   edition: 1,
   /** Domingo 21 de febrero de 2027, hora peninsular (CET). */
-  date: new Date("2027-02-21T10:00:00+01:00"),
-  location: "Paraje El Horno, Cieza",
+  date: new Date(FIRST_START),
+  venue: VENUE,
+  town: TOWN,
+  location: `${VENUE}, ${TOWN}`,
   registrationUrl: "https://www.alcanzatumeta.es/inscrip-previa.php?id=1291432",
   social: "@floraruncieza",
   organizer: "Los Alamines",
@@ -86,15 +93,15 @@ export function eventStructuredData(site: URL) {
     "@type": "SportsEvent",
     name: EVENT.name,
     description: `Carreras de 5K y 10K y senderismo de 5K en ${EVENT.location}.`,
-    startDate: EVENT.date.toISOString(),
+    startDate: FIRST_START,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
-      name: "Paraje El Horno",
+      name: EVENT.venue,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Cieza",
+        addressLocality: EVENT.town,
         addressRegion: "Murcia",
         addressCountry: "ES",
       },

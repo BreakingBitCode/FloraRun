@@ -69,8 +69,10 @@ describe("eventStructuredData", () => {
 
   it("describes the race with its date and place", () => {
     expect(data["@type"]).toBe("SportsEvent");
+    // Local time with its offset, not UTC.
+    expect(data.startDate).toBe("2027-02-21T10:00:00+01:00");
     expect(new Date(data.startDate)).toEqual(EVENT.date);
-    expect(data.location.address.addressLocality).toBe("Cieza");
+    expect(`${data.location.name}, ${data.location.address.addressLocality}`).toBe(EVENT.location);
   });
 
   it("uses absolute URLs", () => {
