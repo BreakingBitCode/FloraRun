@@ -10,6 +10,7 @@
 | Edición       | 1ª                                                                                                           |
 | Lema          | _Corre donde todo florece._                                                                                  |
 | Fecha         | Domingo, 21 de febrero de 2027                                                                               |
+| Salidas       | 10K a las 10:00 · 5K a las 10:15 · Senderismo a las 10:20                                                    |
 | Lugar         | Paraje El Horno, Cieza (Murcia)                                                                              |
 | Modalidades   | Carrera 5K · Carrera 10K ("de pura naturaleza") · Senderismo interpretativo 5K (con paradas interpretativas) |
 | Inscripciones | https://www.alcanzatumeta.es/inscrip-previa.php?id=1291432                                                   |

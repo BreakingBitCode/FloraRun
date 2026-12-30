@@ -14,6 +14,24 @@ describe("Modalities", () => {
     expect(html).toContain("Con paradas interpretativas");
   });
 
+  it("shows each start time", async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(Modalities, {
+      props: { modalities: EVENT.modalities },
+    });
+
+    const bibs = html.split("<li").slice(1);
+    const times = bibs.map((bib) => [
+      /<h3[^>]*>([^<]+)<\/h3>/.exec(bib)?.[1],
+      /<time[^>]*>([^<]+)<\/time>/.exec(bib)?.[1],
+    ]);
+    expect(times).toEqual([
+      ["Carrera 5K", "10:15"],
+      ["Carrera 10K", "10:00"],
+      ["Senderismo 5K", "10:20"],
+    ]);
+  });
+
   it("shows the distance and keeps the full name for screen readers", async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(Modalities, {

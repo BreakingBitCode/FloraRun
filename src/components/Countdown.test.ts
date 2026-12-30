@@ -2,7 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Countdown from "./Countdown.astro";
 
-const target = new Date("2027-02-21T09:00:00+01:00");
+const target = new Date("2027-02-21T10:00:00+01:00");
 
 async function renderCountdown() {
   const container = await AstroContainer.create();

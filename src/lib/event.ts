@@ -3,6 +3,8 @@ export interface Modality {
   distanceKm: number;
   kind: "carrera" | "senderismo";
   description: string;
+  /** Local start time, "HH:MM". */
+  startTime: string;
 }
 
 export const EVENT = {
@@ -10,19 +12,32 @@ export const EVENT = {
   tagline: "Corre donde todo florece",
   edition: 1,
   /** Domingo 21 de febrero de 2027, hora peninsular (CET). */
-  date: new Date("2027-02-21T09:00:00+01:00"),
+  date: new Date("2027-02-21T10:00:00+01:00"),
   location: "Paraje El Horno, Cieza",
   registrationUrl: "https://www.alcanzatumeta.es/inscrip-previa.php?id=1291432",
   social: "@floraruncieza",
   organizer: "Los Alamines",
   modalities: [
-    { name: "Carrera 5K", distanceKm: 5, kind: "carrera", description: "De pura naturaleza" },
-    { name: "Carrera 10K", distanceKm: 10, kind: "carrera", description: "De pura naturaleza" },
+    {
+      name: "Carrera 5K",
+      distanceKm: 5,
+      kind: "carrera",
+      description: "De pura naturaleza",
+      startTime: "10:15",
+    },
+    {
+      name: "Carrera 10K",
+      distanceKm: 10,
+      kind: "carrera",
+      description: "De pura naturaleza",
+      startTime: "10:00",
+    },
     {
       name: "Senderismo 5K",
       distanceKm: 5,
       kind: "senderismo",
       description: "Con paradas interpretativas",
+      startTime: "10:20",
     },
   ] satisfies Modality[],
 } as const;
