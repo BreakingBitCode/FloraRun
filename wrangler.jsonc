@@ -3,6 +3,13 @@
   "name": "flora-run",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-16",
+  // Only our domain: a workers.dev address would skip the rules set on the florarun.es zone.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "florarun.es", "custom_domain": true },
+    { "pattern": "www.florarun.es", "custom_domain": true },
+  ],
   // Keeps the Worker's logs, such as the reason of a rejected Turnstile check.
   "observability": { "enabled": true },
   "assets": {

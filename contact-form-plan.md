@@ -134,7 +134,7 @@ Browser                             Worker (/api/contact)          Cloudflare
 
    ```json
    "dev:worker": "pnpm build && wrangler dev",
-   "deploy": "pnpm build && ! grep -rq 1x00000000000000000000AA dist && wrangler deploy"
+   "deploy": "pnpm build && if grep -rq 1x00000000000000000000AA dist; then echo 'Deploy stopped: set PUBLIC_TURNSTILE_SITE_KEY in .env' >&2; exit 1; fi && wrangler deploy"
    ```
 
 4. Add `.dev.vars` and `.wrangler/` to `.gitignore`. Add `.wrangler/` to the ESLint and Prettier
@@ -561,7 +561,8 @@ sent:
    grep -rl "1x00000000000000000000AA" dist
    ```
 
-5. Connect the domain to the Worker in the dashboard, under the Worker's domain settings.
+5. The deploy connects `florarun.es` and `www.florarun.es` to the Worker (`routes` in `wrangler.jsonc`).
+   It fails if the zone already has DNS records for those names: delete them first.
 6. Test on the live site:
    - Send a message and check that it arrives, including in the spam folder.
    - Press Reply and check that it goes to the visitor's address.
