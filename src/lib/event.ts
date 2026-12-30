@@ -78,3 +78,30 @@ export function formatEventDate(date: Date): string {
     timeZone: "Europe/Madrid",
   }).format(date);
 }
+
+/** schema.org description of the event, so search engines can show its date and place. */
+export function eventStructuredData(site: URL) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: EVENT.name,
+    description: `Carreras de 5K y 10K y senderismo de 5K en ${EVENT.location}.`,
+    startDate: EVENT.date.toISOString(),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: "Paraje El Horno",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Cieza",
+        addressRegion: "Murcia",
+        addressCountry: "ES",
+      },
+    },
+    image: [new URL("/og-image.jpg", site).href],
+    url: new URL("/", site).href,
+    organizer: { "@type": "Organization", name: EVENT.organizer },
+    offers: { "@type": "Offer", url: EVENT.registrationUrl },
+  };
+}

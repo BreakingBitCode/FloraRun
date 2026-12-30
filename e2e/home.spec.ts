@@ -138,4 +138,21 @@ test.describe("Home", () => {
       expect((await request.get(path)).status()).toBe(200);
     }
   });
+
+  test("lets search engines find and understand the event", async ({ page, request }) => {
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Sitemap: https://florarun.es/sitemap-index.xml");
+
+    expect(await (await request.get("/sitemap-index.xml")).text()).toContain("sitemap-0.xml");
+    expect(await (await request.get("/sitemap-0.xml")).text()).toContain(
+      "<loc>https://florarun.es/</loc>",
+    );
+
+    await page.goto("/");
+    const json = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(JSON.parse(json ?? "")).toMatchObject({
+      "@type": "SportsEvent",
+      name: "FloraRun Cieza 2027",
+    });
+  });
 });

@@ -52,6 +52,7 @@ const imageUrl = new URL(image, base).href;
     <Font cssVariable="--font-big-shoulders" preload />
     <Font cssVariable="--font-barlow" preload={[{ weight: 400 }]} />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body class="bg-flora-ink min-h-screen font-sans text-white antialiased">
     <slot />

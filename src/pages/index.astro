@@ -6,13 +6,17 @@ import Modalities from "../components/Modalities.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Footer from "../components/Footer.astro";
 import poster from "../../docs/florarun-2027-poster.png";
-import { EVENT, formatEventDate } from "../lib/event";
+import { EVENT, eventStructuredData, formatEventDate } from "../lib/event";
+
+// "<" is escaped so no value can close the script tag.
+const structuredData = JSON.stringify(eventStructuredData(Astro.site!)).replace(/</g, "\\u003c");
 
 // Falls back to Cloudflare test key (always passes), so the site builds without any setup.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 ---
 
-<Layout title={`${EVENT.name} · ${EVENT.tagline}`}>
+<Layout title={`${EVENT.name} · Carrera 5K y 10K y senderismo`}>
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredData} />
   <main>
     <section class="mx-auto grid max-w-6xl md:grid-cols-[2fr_1fr]">
       <div class="px-5 py-10 sm:py-16">

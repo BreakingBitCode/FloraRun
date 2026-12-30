@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { EVENT, countdownState, daysLabel, daysUntil, formatEventDate } from "./event";
+import {
+  EVENT,
+  countdownState,
+  daysLabel,
+  daysUntil,
+  eventStructuredData,
+  formatEventDate,
+} from "./event";
 
 describe("daysUntil", () => {
   it("counts the whole days left until the race", () => {
@@ -54,5 +61,21 @@ describe("daysLabel", () => {
 describe("formatEventDate", () => {
   it("formats the race date in Spanish", () => {
     expect(formatEventDate(EVENT.date)).toBe("domingo, 21 de febrero de 2027");
+  });
+});
+
+describe("eventStructuredData", () => {
+  const data = eventStructuredData(new URL("https://florarun.es"));
+
+  it("describes the race with its date and place", () => {
+    expect(data["@type"]).toBe("SportsEvent");
+    expect(new Date(data.startDate)).toEqual(EVENT.date);
+    expect(data.location.address.addressLocality).toBe("Cieza");
+  });
+
+  it("uses absolute URLs", () => {
+    expect(data.url).toBe("https://florarun.es/");
+    expect(data.image).toEqual(["https://florarun.es/og-image.jpg"]);
+    expect(data.offers.url).toBe(EVENT.registrationUrl);
   });
 });
