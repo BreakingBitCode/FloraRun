@@ -19,21 +19,53 @@ Repositorio: https://github.com/BreakingBitCode/FloraRun
 
 ## Comandos
 
-| Comando         | Acción                                                  |
-| --------------- | ------------------------------------------------------- |
-| `pnpm install`  | Instala dependencias (y los hooks de Husky)             |
-| `pnpm dev`      | Servidor de desarrollo en `http://localhost:4321`       |
-| `pnpm build`    | Type-check (`astro check`) + build estático en `dist/`  |
-| `pnpm preview`  | Sirve el build localmente                               |
-| `pnpm lint`     | ESLint (`lint:fix` para corregir)                       |
-| `pnpm format`   | Prettier (`format:check` para solo comprobar)           |
-| `pnpm test`     | Tests unitarios con Vitest (`test:watch` en modo watch) |
-| `pnpm test:e2e` | Tests E2E con Playwright (Chromium)                     |
-| `pnpm validate` | Todo lo anterior en cadena                              |
+| Comando           | Acción                                                            |
+| ----------------- | ----------------------------------------------------------------- |
+| `pnpm install`    | Instala dependencias (y los hooks de Husky)                       |
+| `pnpm dev`        | Servidor de desarrollo en `http://localhost:4321`                 |
+| `pnpm build`      | Type-check (`astro check`) + build estático en `dist/`            |
+| `pnpm preview`    | Sirve el build localmente                                         |
+| `pnpm dev:worker` | Build + Worker local con el formulario en `http://localhost:8787` |
+| `pnpm run deploy` | Build + despliegue en Cloudflare (producción)                     |
+| `pnpm lint`       | ESLint (`lint:fix` para corregir)                                 |
+| `pnpm format`     | Prettier (`format:check` para solo comprobar)                     |
+| `pnpm test`       | Tests unitarios con Vitest (`test:watch` en modo watch)           |
+| `pnpm test:e2e`   | Tests E2E con Playwright (Chromium)                               |
+| `pnpm validate`   | Todo lo anterior en cadena                                        |
 
 Primera vez con Playwright: `pnpm exec playwright install chromium`.
 
+## Formulario de contacto
+
+El formulario envía los mensajes a un Worker de Cloudflare (`src/worker/index.ts`), que comprueba
+Turnstile y manda el email. Para probarlo en local, con claves de prueba y sin enviar emails reales:
+
+```bash
+cp .env.example .env
+cp .dev.vars.example .dev.vars
+pnpm dev:worker
+```
+
+`pnpm dev` muestra el formulario, pero no puede enviarlo porque no ejecuta el Worker.
+
+### Despliegue
+
+1. En Cloudflare: dominio activo, widget de Turnstile, dominio de envío (Email Sending) y dirección
+   de destino verificada.
+2. Pon la clave pública de Turnstile en `.env` (`PUBLIC_TURNSTILE_SITE_KEY`).
+3. Guarda los secretos. El repositorio es público: no los escribas en ningún archivo versionado.
+
+   ```bash
+   pnpm exec wrangler login
+   pnpm exec wrangler secret put TURNSTILE_SECRET_KEY
+   pnpm exec wrangler secret put CONTACT_TO
+   ```
+
+4. `pnpm run deploy`. Se detiene si el build todavía usa la clave de prueba.
+
+Guía completa: [`contact-form-plan.md`](contact-form-plan.md).
+
 ## Stack
 
-Astro 7 · Tailwind CSS 4 · TypeScript 6 · Vitest 5 · Playwright · ESLint 10 · Prettier 3 ·
+Astro 7 · Tailwind CSS 4 · Cloudflare Workers · TypeScript 6 · Vitest 5 · Playwright · ESLint 10 · Prettier 3 ·
 Husky + lint-staged · EditorConfig

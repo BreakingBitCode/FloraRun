@@ -3,8 +3,13 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Countdown from "../components/Countdown.astro";
 import Modalities from "../components/Modalities.astro";
+import ContactForm from "../components/ContactForm.astro";
+import Footer from "../components/Footer.astro";
 import poster from "../../docs/florarun-2027-poster.png";
 import { EVENT, formatEventDate } from "../lib/event";
+
+// Falls back to Cloudflare test key (always passes), so the site builds without any setup.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 ---
 
 <Layout title={`${EVENT.name} · ${EVENT.tagline}`}>
@@ -51,10 +56,16 @@ import { EVENT, formatEventDate } from "../lib/event";
         <div class="mt-8">
           <Modalities modalities={EVENT.modalities} />
         </div>
-        <p class="mt-10 text-sm">
-          Organiza {EVENT.organizer} · {EVENT.social}
-        </p>
+      </div>
+    </section>
+
+    <section id="contacto" class="mx-auto max-w-6xl px-5 py-14">
+      <h2 class="font-display text-5xl font-black uppercase">¿Tienes dudas?</h2>
+      <p class="text-flora-petal mt-2">Escríbenos y te respondemos por email.</p>
+      <div class="mt-8">
+        <ContactForm siteKey={siteKey} social={EVENT.social} />
       </div>
     </section>
   </main>
+  <Footer organizer={EVENT.organizer} social={EVENT.social} />
 </Layout>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  /** Who organises the race. */
+  organizer: string;
+  /** Social media handle, with the @. */
+  social: string;
+}
+
+const { organizer, social } = Astro.props;
+---
+
+<footer class="mx-auto max-w-6xl px-5 pb-10">
+  <p class="text-flora-petal border-t border-white/20 pt-6 text-sm">
+    Organiza {organizer} · {social}
+  </p>
+</footer>
