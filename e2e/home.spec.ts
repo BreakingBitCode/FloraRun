@@ -90,4 +90,21 @@ test.describe("Home", () => {
     expect(result.loaded).toBe(true);
     expect(result.h1UsesIt).toBe(true);
   });
+
+  test("describes the social preview with absolute URLs", async ({ page, request }) => {
+    await page.goto("/");
+    const meta = (property: string) => page.locator(`meta[property="${property}"]`);
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://florarun.es/",
+    );
+    await expect(meta("og:url")).toHaveAttribute("content", "https://florarun.es/");
+    await expect(meta("og:title")).toHaveAttribute("content", await page.title());
+    await expect(meta("og:image")).toHaveAttribute("content", "https://florarun.es/og-image.jpg");
+
+    const image = await request.get("/og-image.jpg");
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/jpeg");
+  });
 });
