@@ -138,4 +138,30 @@ test.describe("Home", () => {
       expect((await request.get(path)).status()).toBe(200);
     }
   });
+
+  test("lets search engines find and understand the event", async ({ page, request }) => {
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Sitemap: https://florarun.es/sitemap-index.xml");
+
+    expect(await (await request.get("/sitemap-index.xml")).text()).toContain("sitemap-0.xml");
+    expect(await (await request.get("/sitemap-0.xml")).text()).toContain(
+      "<loc>https://florarun.es/</loc>",
+    );
+
+    await page.goto("/");
+    const json = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(JSON.parse(json ?? "")).toMatchObject({
+      "@type": "SportsEvent",
+      name: "FloraRun Cieza 2027",
+    });
+  });
+
+  test("serves the hero image as AVIF with a WebP fallback", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("picture");
+
+    await expect(hero.locator("source")).toHaveAttribute("type", "image/avif");
+    await expect(hero.locator("img")).toHaveAttribute("src", /\.webp$/);
+    await expect(hero.locator("img")).toHaveAttribute("fetchpriority", "high");
+  });
 });

@@ -1,11 +1,13 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  // Base for the absolute URLs in the canonical link and the social preview.
+  // Base for the absolute URLs in the canonical link, the social preview and the sitemap.
   site: "https://florarun.es",
+  integrations: [sitemap()],
   // Fonts are downloaded at build time and served from our own domain (no Google CDN requests).
   fonts: [
     {
