@@ -155,4 +155,13 @@ test.describe("Home", () => {
       name: "FloraRun Cieza 2027",
     });
   });
+
+  test("serves the hero image as AVIF with a WebP fallback", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("picture");
+
+    await expect(hero.locator("source")).toHaveAttribute("type", "image/avif");
+    await expect(hero.locator("img")).toHaveAttribute("src", /\.webp$/);
+    await expect(hero.locator("img")).toHaveAttribute("fetchpriority", "high");
+  });
 });
