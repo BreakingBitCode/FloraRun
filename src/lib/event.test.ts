@@ -3,7 +3,7 @@ import { EVENT, countdownState, daysLabel, daysUntil, formatEventDate } from "./
 
 describe("daysUntil", () => {
   it("counts the whole days left until the race", () => {
-    expect(daysUntil(EVENT.date, new Date("2027-02-14T09:00:00+01:00"))).toBe(7);
+    expect(daysUntil(EVENT.date, new Date("2027-02-14T10:00:00+01:00"))).toBe(7);
   });
 
   it("rounds partial days up", () => {
@@ -17,7 +17,7 @@ describe("daysUntil", () => {
 
 describe("countdownState", () => {
   it("counts days while the race is still ahead", () => {
-    expect(countdownState(EVENT.date, new Date("2027-02-14T09:00:00+01:00"))).toEqual({
+    expect(countdownState(EVENT.date, new Date("2027-02-14T10:00:00+01:00"))).toEqual({
       phase: "upcoming",
       days: 7,
     });
