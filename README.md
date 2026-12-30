@@ -65,6 +65,17 @@ pnpm dev:worker
 
 Guía completa: [`contact-form-plan.md`](contact-form-plan.md).
 
+## Redirecciones
+
+El dominio canónico es `https://florarun.es`. Las redirecciones se configuran en el panel de
+Cloudflare, no en este repositorio:
+
+- **SSL/TLS → Edge Certificates:** «Always Use HTTPS» activado.
+- **Rules → Redirect Rule** (301, conservando la query): `https://www.florarun.es/*` →
+  `https://florarun.es/${1}`.
+
+La ruta `www` debe seguir en `wrangler.jsonc` para que sus peticiones lleguen a Cloudflare.
+
 ## Stack
 
 Astro 7 · Tailwind CSS 4 · Cloudflare Workers · TypeScript 6 · Vitest 5 · Playwright · ESLint 10 · Prettier 3 ·
