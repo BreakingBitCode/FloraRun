@@ -125,4 +125,17 @@ test.describe("Home", () => {
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toBe("image/jpeg");
   });
+
+  test("links its own icons and serves them", async ({ page, request }) => {
+    await page.goto("/");
+
+    for (const [selector, path] of [
+      ['link[rel="icon"][type="image/svg+xml"]', "/favicon.svg"],
+      ['link[rel="icon"][sizes="32x32"]', "/favicon.ico"],
+      ['link[rel="apple-touch-icon"]', "/apple-touch-icon.png"],
+    ] as const) {
+      await expect(page.locator(selector)).toHaveAttribute("href", path);
+      expect((await request.get(path)).status()).toBe(200);
+    }
+  });
 });
