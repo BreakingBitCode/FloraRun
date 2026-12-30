@@ -103,6 +103,24 @@ test.describe("Home", () => {
     await expect(meta("og:title")).toHaveAttribute("content", await page.title());
     await expect(meta("og:image")).toHaveAttribute("content", "https://florarun.es/og-image.jpg");
 
+    const description =
+      "Carreras de 5K y 10K y senderismo de 5K en Paraje El Horno, Cieza, el domingo, 21 de febrero de 2027.";
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
+    await expect(meta("og:description")).toHaveAttribute("content", description);
+    await expect(meta("og:type")).toHaveAttribute("content", "website");
+    await expect(meta("og:locale")).toHaveAttribute("content", "es_ES");
+    await expect(meta("og:site_name")).toHaveAttribute("content", "FloraRun Cieza");
+    await expect(meta("og:image:width")).toHaveAttribute("content", "1200");
+    await expect(meta("og:image:height")).toHaveAttribute("content", "630");
+    await expect(meta("og:image:alt")).toHaveAttribute(
+      "content",
+      "FloraRun Cieza 2027: domingo, 21 de febrero de 2027, Paraje El Horno, Cieza",
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
+
     const image = await request.get("/og-image.jpg");
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toBe("image/jpeg");

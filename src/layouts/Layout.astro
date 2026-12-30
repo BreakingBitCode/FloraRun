@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
+import { EVENT, formatEventDate } from "../lib/event";
 
 interface Props {
   title: string;
@@ -11,11 +12,13 @@ interface Props {
   imageAlt?: string;
 }
 
+const eventDate = formatEventDate(EVENT.date);
+
 const {
   title,
-  description = "FloraRun Cieza 2027 — Corre donde todo florece.",
+  description = `Carreras de 5K y 10K y senderismo de 5K en ${EVENT.location}, el ${eventDate}.`,
   image = "/og-image.jpg",
-  imageAlt = "FloraRun Cieza 2027: 21 de febrero de 2027, Paraje El Horno, Cieza",
+  imageAlt = `${EVENT.name}: ${eventDate}, ${EVENT.location}`,
 } = Astro.props;
 
 // Astro.site is unset when the component is rendered on its own, as in unit tests.
