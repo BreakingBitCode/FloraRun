@@ -17,7 +17,7 @@ describe("eventCalendar", () => {
       "LOCATION:Área Recreativa de El Horno\\, Paraje El Horno\\, Cieza\r\n",
     );
     expect(unfolded).toContain(
-      "DESCRIPTION:Salidas:\\n10:00 Carrera 10K\\n10:15 Carrera 5K\\n10:20 Senderismo 5K\\nhttps://florarun.es/\r\n",
+      "DESCRIPTION:Salidas:\\n10:00 Carrera 10K\\n10:15 Carrera 5K\\n10:20 Senderismo 5K\\nFin orientativo: 13:00\\nhttps://florarun.es/\r\n",
     );
   });
 

@@ -79,6 +79,8 @@ test.describe("Home", () => {
     await page.goto("/");
     const link = page.getByRole("link", { name: "Añadir al calendario" });
     await expect(link).toHaveAttribute("href", "/florarun-2027.ics");
+    // With `download`, phones would save the file instead of offering to add the event.
+    await expect(link).not.toHaveAttribute("download");
 
     const file = await request.get("/florarun-2027.ics");
     expect(file.status()).toBe(200);
@@ -109,6 +111,7 @@ test.describe("Home", () => {
     await page.goto("/");
 
     await expect(page.locator("[data-countdown]")).toBeHidden();
+    await expect(page.locator("[data-calendar-link]")).toBeHidden();
   });
 
   test("loads everything from our own domain", async ({ page, baseURL }) => {

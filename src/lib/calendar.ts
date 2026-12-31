@@ -35,6 +35,11 @@ export function eventCalendar(site: URL, now: Date = new Date()): string {
     .map(({ name, startTime }) => `${startTime} ${name}`);
   const location = `${EVENT.startArea}, ${EVENT.location}`;
   const url = new URL("/", site).href;
+  const end = new Intl.DateTimeFormat("es-ES", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Madrid",
+  }).format(EVENT.end);
 
   return [
     "BEGIN:VCALENDAR",
@@ -47,7 +52,7 @@ export function eventCalendar(site: URL, now: Date = new Date()): string {
     `DTEND:${utc(EVENT.end)}`,
     `SUMMARY:${escapeText(EVENT.name)}`,
     `LOCATION:${escapeText(location)}`,
-    `DESCRIPTION:${escapeText(["Salidas:", ...starts, url].join("\n"))}`,
+    `DESCRIPTION:${escapeText(["Salidas:", ...starts, `Fin orientativo: ${end}`, url].join("\n"))}`,
     `URL:${url}`,
     "END:VEVENT",
     "END:VCALENDAR",

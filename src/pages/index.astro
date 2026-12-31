@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import CalendarLink from "../components/CalendarLink.astro";
 import Countdown from "../components/Countdown.astro";
 import Modalities from "../components/Modalities.astro";
 import Routes from "../components/Routes.astro";
@@ -41,9 +42,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000000000000
             Inscríbete →
           </a>
           <Countdown target={EVENT.date} />
-          <a href="/florarun-2027.ics" class="hover:text-flora-petal font-semibold underline">
-            Añadir al calendario
-          </a>
+          <CalendarLink target={EVENT.date} />
         </div>
       </div>
 

@@ -1,0 +1,31 @@
+---
+import { countdownState } from "../lib/event";
+
+interface Props {
+  /** Race start; the link goes away once that day is over. */
+  target: Date;
+}
+
+const { target } = Astro.props;
+---
+
+{/* No `download` attribute, so phones can offer to add the event instead of saving a file. */}
+<a
+  href="/florarun-2027.ics"
+  data-calendar-link
+  data-target={target.toISOString()}
+  hidden={countdownState(target).phase === "past"}
+  class="hover:text-flora-petal font-semibold underline"
+>
+  Añadir al calendario
+</a>
+
+<script>
+  import { countdownState } from "../lib/event";
+
+  // The page is static, so check again in the browser.
+  for (const link of document.querySelectorAll<HTMLElement>("[data-calendar-link]")) {
+    const target = link.dataset.target;
+    if (target) link.hidden = countdownState(new Date(target)).phase === "past";
+  }
+</script>
