@@ -143,8 +143,18 @@ describe("contact worker", () => {
     expect(await response.json()).toEqual({ ok: false, error: "send" });
   });
 
+  it.each(["GET", "POST"])("answers %s to an unknown API path with a JSON 404", async (method) => {
+    const response = await worker.fetch(
+      new Request("https://florarun.es/api/nope", { method }),
+      env,
+    );
+
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ ok: false, error: "not-found" });
+  });
+
   it("serves every other path from the static files", async () => {
-    const response = await worker.fetch(new Request("https://florarun.es/api/other"), env);
+    const response = await worker.fetch(new Request("https://florarun.es/other"), env);
 
     expect(await response.text()).toBe("static file");
   });
