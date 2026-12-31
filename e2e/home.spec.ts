@@ -59,6 +59,22 @@ test.describe("Home", () => {
     await expect(page.locator("#contacto")).toBeInViewport();
   });
 
+  test("shows its own page for an address that does not exist", async ({ page }) => {
+    const response = await page.goto("/no/existe");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Te has salido del recorrido");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Contacto" })).toHaveAttribute(
+      "href",
+      "/#contacto",
+    );
+
+    await page.getByRole("link", { name: "Volver a la portada" }).click();
+    await expect(page).toHaveURL(/\/$/);
+  });
+
   test("counts the days left until the race", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2027-02-11T10:00:00+01:00"));
     await page.goto("/");

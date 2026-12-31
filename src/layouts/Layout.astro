@@ -10,6 +10,8 @@ interface Props {
   image?: string;
   /** Text alternative of the preview image. */
   imageAlt?: string;
+  /** Keep the page out of search engines, e.g. the 404 page. */
+  noindex?: boolean;
 }
 
 const eventDate = formatEventDate(EVENT.date);
@@ -19,6 +21,7 @@ const {
   description = `Carreras de 5K y 10K y senderismo de 5K en ${EVENT.location}, el ${eventDate}.`,
   image = "/og-image.jpg",
   imageAlt = `${EVENT.name}: ${eventDate}, ${EVENT.location}`,
+  noindex = false,
 } = Astro.props;
 
 // Astro.site is unset when the component is rendered on its own, as in unit tests.
@@ -33,11 +36,11 @@ const imageUrl = new URL(image, base).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FloraRun Cieza" />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:url" content={url} />
+    {!noindex && <meta property="og:url" content={url} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
