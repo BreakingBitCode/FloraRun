@@ -36,4 +36,15 @@ describe("Sponsorship", () => {
     expect(html).toContain('alt="Sin web"');
     expect(html.match(/href="https:\/\/example\.com\/"/g)).toHaveLength(1);
   });
+
+  it("generates sharp logos without ever enlarging the source", async () => {
+    const html = await render([
+      { name: "Grande", logo: { ...poster, width: 2000, height: 500 } },
+      { name: "Pequeño", logo: { ...poster, width: 100, height: 40 } },
+    ]);
+
+    expect(html).toMatch(/<img[^>]*alt="Grande"[^>]*width="480"[^>]*height="120"/);
+    expect(html).toMatch(/<img[^>]*alt="Pequeño"[^>]*width="100"[^>]*height="40"/);
+    expect(html).toContain("object-contain");
+  });
 });

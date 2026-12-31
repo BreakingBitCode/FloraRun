@@ -55,6 +55,7 @@ test.describe("Home", () => {
 
     await expect(sponsorship.getByRole("heading", { level: 2 })).toHaveText("Patrocina FloraRun");
     await sponsorship.getByRole("link", { name: "Quiero patrocinar" }).click();
+    await expect(page).toHaveURL(/#contacto$/);
     await expect(page.locator("#contacto")).toBeInViewport();
   });
 

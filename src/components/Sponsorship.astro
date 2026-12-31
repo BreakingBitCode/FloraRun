@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import type { Sponsor } from "../lib/event";
 
@@ -8,6 +9,12 @@ interface Props {
 }
 
 const { sponsors } = Astro.props;
+
+// Every logo is shown in the same 160×64 box; files are generated at up to 3x for sharp screens.
+function logoSize({ width, height }: ImageMetadata) {
+  const scale = Math.min(1, 480 / width, 192 / height);
+  return { width: Math.round(width * scale), height: Math.round(height * scale) };
+}
 
 const benefits = [
   {
@@ -51,17 +58,22 @@ const benefits = [
   <>
     <h3 class="font-display mt-12 text-3xl font-black uppercase">Ya nos apoyan</h3>
     <ul class="mt-6 flex flex-wrap items-center gap-6">
-      {sponsors.map(({ name, logo, url }) => (
-        <li class="bg-white px-6 py-4">
-          {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              <Image src={logo} alt={name} height={64} />
-            </a>
-          ) : (
-            <Image src={logo} alt={name} height={64} />
-          )}
-        </li>
-      ))}
+      {sponsors.map(({ name, logo, url }) => {
+        const image = (
+          <Image src={logo} alt={name} {...logoSize(logo)} class="h-16 w-40 object-contain" />
+        );
+        return (
+          <li class="bg-white px-6 py-4">
+            {url ? (
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                {image}
+              </a>
+            ) : (
+              image
+            )}
+          </li>
+        );
+      })}
     </ul>
   </>
 )}
