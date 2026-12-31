@@ -1,3 +1,13 @@
+export interface Sponsor {
+  name: string;
+  /** Logo imported from src/assets. */
+  logo: ImageMetadata;
+  url?: string;
+}
+
+/** Empty until the organisers send names, logos and permission to publish them. */
+export const SPONSORS: readonly Sponsor[] = [];
+
 export interface Modality {
   name: string;
   distanceKm: number;

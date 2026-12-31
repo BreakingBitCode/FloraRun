@@ -49,6 +49,15 @@ test.describe("Home", () => {
     await expect(routes).toContainText("Salida y meta en el Área Recreativa de El Horno.");
   });
 
+  test("invites sponsors and takes them to the contact form", async ({ page }) => {
+    await page.goto("/");
+    const sponsorship = page.locator("#patrocina");
+
+    await expect(sponsorship.getByRole("heading", { level: 2 })).toHaveText("Patrocina FloraRun");
+    await sponsorship.getByRole("link", { name: "Quiero patrocinar" }).click();
+    await expect(page.locator("#contacto")).toBeInViewport();
+  });
+
   test("counts the days left until the race", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2027-02-11T10:00:00+01:00"));
     await page.goto("/");

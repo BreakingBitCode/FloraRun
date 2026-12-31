@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import type { Sponsor } from "../lib/event";
+
+interface Props {
+  /** Confirmed sponsors. Their logos are only listed once there is at least one. */
+  sponsors: readonly Sponsor[];
+}
+
+const { sponsors } = Astro.props;
+
+const benefits = [
+  {
+    title: "Tu marca en la carrera",
+    text: "Camisetas, arco de salida y meta, cartel oficial, photocall, lonas del circuito y bolsa del corredor, según lo que se contrate.",
+  },
+  {
+    title: "Difusión digital",
+    text: "Menciones en la web, en las redes sociales y en las notas de prensa a clubes y medios.",
+  },
+  {
+    title: "Zona de meta",
+    text: "Espacio para stands, degustaciones o demostraciones en el Área Recreativa de El Horno.",
+  },
+  {
+    title: "Compromiso local",
+    text: "Apoyas el medio ambiente, la salud, el comercio local y el patrimonio agrícola.",
+  },
+];
+---
+
+<p class="text-lg font-semibold">Une tu marca a la floración de Cieza.</p>
+
+<ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+  {benefits.map((benefit) => (
+    <li class="border-t-4 border-white pt-4">
+      <h3 class="font-display text-3xl font-black uppercase">{benefit.title}</h3>
+      <p class="mt-2">{benefit.text}</p>
+    </li>
+  ))}
+</ul>
+
+<a
+  href="#contacto"
+  class="bg-flora-ink font-display hover:text-flora-petal mt-10 inline-block px-10 py-4 text-2xl font-black uppercase transition-colors"
+>
+  Quiero patrocinar
+</a>
+
+{sponsors.length > 0 && (
+  <>
+    <h3 class="font-display mt-12 text-3xl font-black uppercase">Ya nos apoyan</h3>
+    <ul class="mt-6 flex flex-wrap items-center gap-6">
+      {sponsors.map(({ name, logo, url }) => (
+        <li class="bg-white px-6 py-4">
+          {url ? (
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <Image src={logo} alt={name} height={64} />
+            </a>
+          ) : (
+            <Image src={logo} alt={name} height={64} />
+          )}
+        </li>
+      ))}
+    </ul>
+  </>
+)}
