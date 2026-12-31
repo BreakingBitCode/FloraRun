@@ -110,6 +110,9 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
-    return pathname === "/api/contact" ? handleContact(request, env) : env.ASSETS.fetch(request);
+    if (pathname === "/api/contact") return handleContact(request, env);
+    // An unknown API path is not a page: don't answer it with the 404 HTML.
+    if (pathname.startsWith("/api/")) return fail(404, "not-found");
+    return env.ASSETS.fetch(request);
   },
 };
