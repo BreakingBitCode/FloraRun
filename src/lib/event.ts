@@ -21,6 +21,8 @@ export interface Modality {
 
 /** First start, Madrid time. Kept as text so search engines get the local offset. */
 const FIRST_START = "2027-02-21T10:00:00+01:00";
+/** Approximate end of the event, Madrid time. */
+const END = "2027-02-21T13:00:00+01:00";
 const VENUE = "Paraje El Horno";
 const TOWN = "Cieza";
 
@@ -30,6 +32,7 @@ export const EVENT = {
   edition: 1,
   /** Domingo 21 de febrero de 2027, hora peninsular (CET). */
   date: new Date(FIRST_START),
+  end: new Date(END),
   venue: VENUE,
   town: TOWN,
   location: `${VENUE}, ${TOWN}`,

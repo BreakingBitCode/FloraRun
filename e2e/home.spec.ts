@@ -75,6 +75,21 @@ test.describe("Home", () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
+  test("offers the race as a calendar file", async ({ page, request }) => {
+    await page.goto("/");
+    const link = page.getByRole("link", { name: "Añadir al calendario" });
+    await expect(link).toHaveAttribute("href", "/florarun-2027.ics");
+    // With `download`, phones would save the file instead of offering to add the event.
+    await expect(link).not.toHaveAttribute("download");
+
+    const file = await request.get("/florarun-2027.ics");
+    expect(file.status()).toBe(200);
+    expect(file.headers()["content-type"]).toContain("text/calendar");
+    const text = await file.text();
+    expect(text).toContain("DTSTART:20270221T090000Z\r\n");
+    expect(text).toContain("DTEND:20270221T120000Z\r\n");
+  });
+
   test("counts the days left until the race", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2027-02-11T10:00:00+01:00"));
     await page.goto("/");
@@ -96,6 +111,7 @@ test.describe("Home", () => {
     await page.goto("/");
 
     await expect(page.locator("[data-countdown]")).toBeHidden();
+    await expect(page.locator("[data-calendar-link]")).toBeHidden();
   });
 
   test("loads everything from our own domain", async ({ page, baseURL }) => {

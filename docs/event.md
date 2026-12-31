@@ -10,6 +10,7 @@
 | Edición       | 1ª                                                                                                           |
 | Lema          | _Corre donde todo florece._                                                                                  |
 | Fecha         | Domingo, 21 de febrero de 2027                                                                               |
+| Fin           | Hacia las 13:00 (orientativo)                                                                                |
 | Salidas       | 10K a las 10:00 · 5K a las 10:15 · Senderismo a las 10:20                                                    |
 | Lugar         | Paraje El Horno, Cieza (Murcia)                                                                              |
 | Salida y meta | Área Recreativa de El Horno                                                                                  |
