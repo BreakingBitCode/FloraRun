@@ -5,6 +5,7 @@ import { OWNER, orPending } from "../lib/legal";
 <ul>
   <li>Entidad: {OWNER.name}</li>
   <li>NIF: {orPending(OWNER.taxId)}</li>
+  <li>Registro: {orPending(OWNER.registry)}</li>
   <li>Domicilio: {orPending(OWNER.address)}</li>
   <li>
     Correo:{" "}

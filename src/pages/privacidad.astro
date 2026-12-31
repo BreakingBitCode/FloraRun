@@ -2,6 +2,7 @@
 import OwnerDetails from "../components/OwnerDetails.astro";
 import LegalLayout from "../layouts/LegalLayout.astro";
 import { EVENT } from "../lib/event";
+import { OWNER, orPending } from "../lib/legal";
 ---
 
 <LegalLayout
@@ -27,8 +28,9 @@ import { EVENT } from "../lib/event";
   <h2>Para qué y con qué base legal</h2>
   <ul>
     <li>
-      Responder a tu consulta, con tu consentimiento, que das al enviar el formulario (art. 6.1.a
-      del RGPD).
+      Responder a tu consulta, con tu consentimiento, que das al pulsar «Enviar» en el formulario
+      (art. 6.1.a del RGPD). Si tienes menos de 14 años, pide a tu padre, madre o tutor que envíe el
+      mensaje.
     </li>
     <li>
       Mantener la web segura y evitar abusos, por interés legítimo del responsable (art. 6.1.f del
@@ -45,6 +47,11 @@ import { EVENT } from "../lib/event";
       comunicación, salvo que una obligación legal exija más.
     </li>
     <li>Los registros técnicos del servidor se conservan como máximo 7 días.</li>
+    <li>
+      Cloudflare, que envía el correo, guarda un registro de cada envío, incluido el asunto, que
+      lleva tu nombre, hasta 31 días. También puede guardar una copia del mensaje durante unos 7
+      días.
+    </li>
   </ul>
 
   <h2>Quién más interviene</h2>
@@ -54,11 +61,15 @@ import { EVENT } from "../lib/event";
       Cloudflare, Inc. (Estados Unidos): aloja la web, envía el correo del formulario y ofrece
       Turnstile, la comprobación contra robots.
     </li>
-    <li>El proveedor del buzón de correo de la organización.</li>
+    <li>El proveedor del buzón de correo de la organización: {orPending(OWNER.mailProvider)}.</li>
   </ul>
   <p>
-    Las transferencias a Estados Unidos se amparan en el Marco de Privacidad de Datos UE-EE. UU. y
-    en las cláusulas contractuales tipo de la Comisión Europea. Más información en la{" "}
+    En Turnstile, Cloudflare usa además datos técnicos de tu navegador como responsable propio, para
+    mejorar su detección de robots.
+  </p>
+  <p>
+    Las transferencias de Cloudflare a Estados Unidos se amparan en el Marco de Privacidad de Datos
+    UE-EE. UU. y en las cláusulas contractuales tipo de la Comisión Europea. Más información en la{" "}
     <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">
       política de privacidad de Cloudflare
     </a>
@@ -68,7 +79,7 @@ import { EVENT } from "../lib/event";
   <h2>Cookies</h2>
   <p>
     Esta web no usa cookies propias, de publicidad ni de analítica. Al acercarte al formulario se
-    carga Turnstile desde Cloudflare, que puede usar el almacenamiento de tu navegador solo para la
+    carga Turnstile desde Cloudflare, que puede usar el almacenamiento de tu navegador para la
     comprobación de seguridad. Más información en su{" "}
     <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener noreferrer">
       anexo de privacidad de Turnstile
@@ -79,8 +90,9 @@ import { EVENT } from "../lib/event";
   <h2>Tus derechos</h2>
   <p>
     Puedes pedir el acceso a tus datos, su rectificación o supresión, oponerte a su tratamiento,
-    limitarlo o solicitar su portabilidad, y retirar tu consentimiento cuando quieras. Escribe al
-    correo del responsable indicando qué derecho quieres ejercer.
+    limitarlo o solicitar su portabilidad, y retirar tu consentimiento cuando quieras, sin que
+    afecte al tratamiento anterior. Escribe al correo del responsable indicando qué derecho quieres
+    ejercer.
   </p>
   <p>
     Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la{" "}

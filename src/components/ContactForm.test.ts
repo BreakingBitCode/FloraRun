@@ -35,6 +35,7 @@ describe("ContactForm", () => {
   it("says who receives the data and links the privacy policy", () => {
     expect(html).toContain("Responsable: Asociación Cultural Kabila Alamines");
     expect(html).toContain('href="/privacidad/"');
+    expect(html).toContain("consientes que usemos tus datos");
   });
 
   it("has a status region for screen readers", () => {

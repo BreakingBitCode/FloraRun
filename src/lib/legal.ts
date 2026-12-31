@@ -5,11 +5,18 @@
  */
 export const OWNER = {
   name: "Asociación Cultural Kabila Alamines de Abu-l-Hassán",
-  // Pending from the organisers: fill in these three before publishing.
+  // Pending from the organisers: fill in every empty value. `pnpm run deploy` stops until then.
   taxId: "",
   address: "",
   /** Public address for data protection requests. */
   email: "",
+  /** Associations register and number (LSSI-CE art. 10.1.b). Remove if not registered. */
+  registry: "",
+  /**
+   * Provider and country of the mailbox that receives the contact form. If it processes data
+   * outside the EEA, add the safeguard to the privacy page.
+   */
+  mailProvider: "",
 };
 
 export const LEGAL_UPDATED = "31 de diciembre de 2026";
