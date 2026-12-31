@@ -76,6 +76,12 @@ Cloudflare, no en este repositorio:
 
 La ruta `www` debe seguir en `wrangler.jsonc` para que sus peticiones lleguen a Cloudflare.
 
+## Integración continua
+
+GitHub Actions ejecuta `pnpm validate` en cada pull request y en cada push a `main`
+([`ci.yml`](.github/workflows/ci.yml)). Si falla, el informe de Playwright queda como artefacto de la
+ejecución. El despliegue sigue siendo manual con `pnpm run deploy`.
+
 ## Stack
 
 Astro 7 · Tailwind CSS 4 · Cloudflare Workers · TypeScript 6 · Vitest 5 · Playwright · ESLint 10 · Prettier 3 ·
