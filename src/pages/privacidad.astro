@@ -1,0 +1,92 @@
+---
+import OwnerDetails from "../components/OwnerDetails.astro";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { EVENT } from "../lib/event";
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description={`Cómo se tratan los datos personales en la web de ${EVENT.name}.`}
+>
+  <h2>Responsable del tratamiento</h2>
+  <OwnerDetails />
+
+  <h2>Qué datos tratamos</h2>
+  <ul>
+    <li>Los que escribes en el formulario de contacto: nombre, email y mensaje.</li>
+    <li>
+      Datos técnicos, como la dirección IP y datos de tu navegador, para servir la web, protegerla y
+      comprobar que el formulario no lo envía un robot.
+    </li>
+  </ul>
+  <p>
+    Nombre, email y mensaje son obligatorios para poder responderte. No incluyas en el mensaje datos
+    sensibles, como información sobre tu salud.
+  </p>
+
+  <h2>Para qué y con qué base legal</h2>
+  <ul>
+    <li>
+      Responder a tu consulta, con tu consentimiento, que das al enviar el formulario (art. 6.1.a
+      del RGPD).
+    </li>
+    <li>
+      Mantener la web segura y evitar abusos, por interés legítimo del responsable (art. 6.1.f del
+      RGPD).
+    </li>
+  </ul>
+  <p>No usamos tus datos para enviarte publicidad ni para elaborar perfiles.</p>
+
+  <h2>Cuánto tiempo los conservamos</h2>
+  <ul>
+    <li>
+      El mensaje llega por email a la organización y la web no lo guarda en ninguna base de datos.
+      Se conserva el tiempo necesario para atenderlo y, como máximo, 12 meses desde la última
+      comunicación, salvo que una obligación legal exija más.
+    </li>
+    <li>Los registros técnicos del servidor se conservan como máximo 7 días.</li>
+  </ul>
+
+  <h2>Quién más interviene</h2>
+  <p>No vendemos ni cedemos tus datos, salvo obligación legal. Los tratan por nuestra cuenta:</p>
+  <ul>
+    <li>
+      Cloudflare, Inc. (Estados Unidos): aloja la web, envía el correo del formulario y ofrece
+      Turnstile, la comprobación contra robots.
+    </li>
+    <li>El proveedor del buzón de correo de la organización.</li>
+  </ul>
+  <p>
+    Las transferencias a Estados Unidos se amparan en el Marco de Privacidad de Datos UE-EE. UU. y
+    en las cláusulas contractuales tipo de la Comisión Europea. Más información en la{" "}
+    <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">
+      política de privacidad de Cloudflare
+    </a>
+    .
+  </p>
+
+  <h2>Cookies</h2>
+  <p>
+    Esta web no usa cookies propias, de publicidad ni de analítica. Al acercarte al formulario se
+    carga Turnstile desde Cloudflare, que puede usar el almacenamiento de tu navegador solo para la
+    comprobación de seguridad. Más información en su{" "}
+    <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener noreferrer">
+      anexo de privacidad de Turnstile
+    </a>
+    .
+  </p>
+
+  <h2>Tus derechos</h2>
+  <p>
+    Puedes pedir el acceso a tus datos, su rectificación o supresión, oponerte a su tratamiento,
+    limitarlo o solicitar su portabilidad, y retirar tu consentimiento cuando quieras. Escribe al
+    correo del responsable indicando qué derecho quieres ejercer.
+  </p>
+  <p>
+    Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la{" "}
+    <a href="https://www.aepd.es" rel="noopener noreferrer">
+      Agencia Española de Protección de Datos
+    </a>
+    .
+  </p>
+</LegalLayout>

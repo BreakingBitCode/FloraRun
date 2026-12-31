@@ -1,0 +1,29 @@
+---
+import Footer from "../components/Footer.astro";
+import { EVENT } from "../lib/event";
+import { LEGAL_UPDATED } from "../lib/legal";
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={`${title} · ${EVENT.name}`} description={description}>
+  <main class="mx-auto max-w-3xl px-5 py-12 sm:py-16">
+    <a href="/" class="hover:text-flora-petal font-semibold underline">
+      ← Volver a la portada
+    </a>
+    <h1 class="font-display text-flora-magenta mt-8 text-5xl font-black uppercase sm:text-6xl">
+      {title}
+    </h1>
+    <p class="text-flora-petal mt-3 text-sm">Última actualización: {LEGAL_UPDATED}</p>
+    <div class="[&_h2]:font-display [&_a]:underline [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:uppercase [&_li]:mt-1 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
+      <slot />
+    </div>
+  </main>
+  <Footer organizer={EVENT.organizer} social={EVENT.social} />
+</Layout>

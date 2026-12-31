@@ -32,6 +32,11 @@ describe("ContactForm", () => {
     expect(html).toContain('data-site-key="test-site-key"');
   });
 
+  it("says who receives the data and links the privacy policy", () => {
+    expect(html).toContain("Responsable: Asociación Cultural Kabila Alamines");
+    expect(html).toContain('href="/privacidad/"');
+  });
+
   it("has a status region for screen readers", () => {
     expect(html).toMatch(/<p[^>]*data-contact-status[^>]*role="status"/);
   });
