@@ -4,10 +4,11 @@ import Layout from "../layouts/Layout.astro";
 import Countdown from "../components/Countdown.astro";
 import Modalities from "../components/Modalities.astro";
 import Routes from "../components/Routes.astro";
+import Sponsorship from "../components/Sponsorship.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Footer from "../components/Footer.astro";
 import poster from "../../docs/florarun-2027-poster.png";
-import { EVENT, eventStructuredData, formatEventDate } from "../lib/event";
+import { EVENT, SPONSORS, eventStructuredData, formatEventDate } from "../lib/event";
 
 // "<" is escaped so no value can close the script tag.
 const structuredData = JSON.stringify(eventStructuredData(Astro.site!)).replace(/</g, "\\u003c");
@@ -76,9 +77,20 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000000000000
       </div>
     </section>
 
+    <section id="patrocina" class="bg-flora-magenta-dark">
+      <div class="mx-auto max-w-6xl px-5 py-14">
+        <h2 class="font-display text-5xl font-black uppercase">Patrocina FloraRun</h2>
+        <div class="mt-4">
+          <Sponsorship sponsors={SPONSORS} />
+        </div>
+      </div>
+    </section>
+
     <section id="contacto" class="mx-auto max-w-6xl px-5 py-14">
       <h2 class="font-display text-5xl font-black uppercase">¿Tienes dudas?</h2>
-      <p class="text-flora-petal mt-2">Escríbenos y te respondemos por email.</p>
+      <p class="text-flora-petal mt-2">
+        Escríbenos, también si quieres patrocinar, y te respondemos por email.
+      </p>
       <div class="mt-8">
         <ContactForm siteKey={siteKey} social={EVENT.social} />
       </div>

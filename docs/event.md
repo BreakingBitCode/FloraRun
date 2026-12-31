@@ -27,6 +27,14 @@
 
 Los recorridos pueden sufrir pequeños cambios que decida la organización.
 
+## Patrocinio
+
+- **Visibilidad:** camisetas, arco de salida y meta, cartel oficial, photocall, lonas del circuito y
+  bolsa del corredor, según lo que se contrate.
+- **Canales digitales:** web, redes sociales y notas de prensa a clubes y medios.
+- **Zona de meta:** stands, degustaciones o demostraciones en el Área Recreativa de El Horno.
+- **Compromiso social:** medio ambiente, salud, comercio local y patrimonio agrícola.
+
 ## Texto promocional 1
 
 > 🌸🏃‍♀️ ¡CIEZA SE PREPARA PARA FLORARUN 2027!
