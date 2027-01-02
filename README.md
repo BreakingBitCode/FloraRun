@@ -80,8 +80,35 @@ La ruta `www` debe seguir en `wrangler.jsonc` para que sus peticiones lleguen a 
 
 GitHub Actions ejecuta `pnpm validate` en cada pull request y en cada push a `main`
 ([`ci.yml`](.github/workflows/ci.yml)). Si fallan los tests e2e, el informe de Playwright queda como
-artefacto de la ejecución durante 7 días; los fallos anteriores solo aparecen en el log. El
-despliegue sigue siendo manual con `pnpm run deploy`.
+artefacto de la ejecución durante 7 días; los fallos anteriores solo aparecen en el log.
+
+## Despliegue automático
+
+Con la variable de repositorio `AUTO_DEPLOY` en `true`, cada push a `main` que pase la CI se publica en
+producción. Mientras no lo esté, el despliegue es manual con `pnpm run deploy`.
+
+Para activarlo, en GitHub → **Settings**:
+
+1. **Environments** → crea `production` y, en _Deployment branches_, permite solo `main`. Si quieres
+   aprobar cada despliegue, añade _Required reviewers_.
+2. En ese environment, añade los secretos `CLOUDFLARE_API_TOKEN` (plantilla _Edit Cloudflare
+   Workers_ sin los permisos de KV ni de R2, que la web no usa, y limitado a su cuenta y su zona) y
+   `CLOUDFLARE_ACCOUNT_ID`, y la variable `PUBLIC_TURNSTILE_SITE_KEY`.
+3. **Secrets and variables → Actions → Variables** → crea la variable de repositorio `AUTO_DEPLOY`
+   con el valor `true`.
+
+`TURNSTILE_SECRET_KEY` y `CONTACT_TO` siguen siendo secretos del Worker: no van en GitHub. El
+despliegue se detiene, con la CI en rojo, si falta la clave de Turnstile o algún dato legal en
+`src/lib/legal.ts`.
+
+### Volver atrás
+
+1. Pon `AUTO_DEPLOY` en `false` y cancela las ejecuciones de CI de `main` en curso o en espera.
+2. `pnpm exec wrangler deployments list` y localiza la última versión buena. Las publicadas por la CI
+   llevan el commit como mensaje.
+3. `pnpm exec wrangler rollback <version-id>`.
+4. Revierte el cambio en `main` con una PR y vuelve a poner `AUTO_DEPLOY` en `true`. Reactivarlo no
+   publica nada: hace falta otro push o `pnpm run deploy`.
 
 ## Stack
 
