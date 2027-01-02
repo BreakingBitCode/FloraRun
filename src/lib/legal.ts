@@ -19,7 +19,7 @@ export const OWNER = {
   mailProvider: "",
 };
 
-export const LEGAL_UPDATED = "31 de diciembre de 2026";
+export const LEGAL_UPDATED = "2 de enero de 2027";
 
 /** The value, or a visible mark while the organisers haven't sent it. */
 export function orPending(value: string): string {

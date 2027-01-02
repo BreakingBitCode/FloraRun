@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import CookieNotice from "../components/CookieNotice.astro";
 import "../styles/global.css";
 import { EVENT, formatEventDate } from "../lib/event";
 
@@ -58,6 +59,7 @@ const imageUrl = new URL(image, base).href;
     <slot name="head" />
   </head>
   <body class="bg-flora-ink min-h-screen font-sans text-white antialiased">
+    <CookieNotice />
     <slot />
   </body>
 </html>
