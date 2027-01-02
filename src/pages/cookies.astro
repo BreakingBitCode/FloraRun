@@ -1,0 +1,76 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { EVENT } from "../lib/event";
+
+const browsers = [
+  ["Google Chrome", "https://support.google.com/chrome/answer/95647?hl=es"],
+  ["Mozilla Firefox", "https://support.mozilla.org/es/kb/Borrar%20cookies"],
+  ["Safari en iPhone y iPad", "https://support.apple.com/es-es/105082"],
+  ["Safari en Mac", "https://support.apple.com/es-es/guide/safari/sfri11471/mac"],
+  [
+    "Microsoft Edge",
+    "https://support.microsoft.com/es-es/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use",
+  ],
+];
+---
+
+<LegalLayout
+  title="Política de cookies"
+  description={`Cookies y almacenamiento del navegador en la web de ${EVENT.name}.`}
+>
+  <h2>Qué son</h2>
+  <p>
+    Las cookies y el almacenamiento local son pequeños datos que una web guarda en tu navegador.
+    Esta web no usa cookies de publicidad ni de analítica, y no elabora perfiles.
+  </p>
+
+  <h2>Qué guarda esta web</h2>
+  <ul>
+    <li>
+      <strong>florarun-cookie-notice</strong> (almacenamiento local, propio): recuerda que has
+      cerrado el aviso de cookies. Permanece hasta que borres los datos del navegador.
+    </li>
+  </ul>
+
+  <h2>Terceros</h2>
+  <p>
+    Al acercarte al formulario de contacto se carga Turnstile, de Cloudflare, que comprueba que el
+    mensaje no lo envía un robot. Puede usar el almacenamiento de tu navegador para esa
+    comprobación. Según Cloudflare, Turnstile solo crea la cookie <strong>cf_clearance</strong> si
+    se activa una opción adicional («pre-clearance») que esta web no usa. Más información en su{" "}
+    <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener noreferrer">
+      anexo de privacidad de Turnstile
+    </a>
+    .
+  </p>
+  <p>
+    La plataforma de inscripción y las redes sociales son sitios externos, con sus propias políticas
+    de cookies.
+  </p>
+
+  <h2>Por qué no te pedimos consentimiento</h2>
+  <p>
+    Lo anterior es técnico y necesario para prestar lo que pides, por lo que está exento de
+    consentimiento (art. 22.2 de la Ley 34/2002, LSSI-CE). Por eso el aviso es solo informativo.
+  </p>
+
+  <h2>Cómo borrarlo o bloquearlo</h2>
+  <p>
+    Puedes hacerlo desde la configuración de tu navegador. Si lo bloqueas, el formulario de contacto
+    puede dejar de funcionar y el aviso volverá a aparecer.
+  </p>
+  <ul>
+    {browsers.map(([name, url]) => (
+      <li>
+        <a href={url} rel="noopener noreferrer">
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Más sobre tus datos</h2>
+  <p>
+    Consulta la <a href="/privacidad/">política de privacidad</a>.
+  </p>
+</LegalLayout>

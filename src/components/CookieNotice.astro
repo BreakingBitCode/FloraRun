@@ -1,0 +1,63 @@
+---
+// Informative only: the site stores nothing that needs consent (LSSI-CE art. 22.2). Adding
+// analytics, ads or third-party embeds would require asking before loading them.
+---
+
+<section
+  data-cookie-notice
+  hidden
+  aria-label="Aviso de cookies"
+  class="text-flora-ink fixed inset-x-0 bottom-0 z-50 bg-white shadow-[0_-4px_20px_rgb(0_0_0/0.35)]"
+>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3">
+    <p class="flex-1 basis-64 text-sm">
+      No usamos cookies de publicidad ni de analítica, solo almacenamiento técnico necesario.{" "}
+      <a href="/cookies/" class="font-semibold underline">
+        Más sobre las cookies
+      </a>
+    </p>
+    <button
+      type="button"
+      class="bg-flora-magenta-dark font-display hover:bg-flora-magenta focus-visible:outline-flora-ink cursor-pointer px-6 py-2 text-lg font-black text-white uppercase focus-visible:outline-3 focus-visible:outline-offset-2"
+    >
+      Entendido
+    </button>
+  </div>
+</section>
+
+<script>
+  const STORAGE_KEY = "florarun-cookie-notice";
+  const notice = document.querySelector<HTMLElement>("[data-cookie-notice]");
+
+  /** Storage can be blocked by the browser: the notice is then shown on every visit. */
+  function wasClosed(): boolean {
+    try {
+      return localStorage.getItem(STORAGE_KEY) !== null;
+    } catch {
+      return false;
+    }
+  }
+
+  if (notice && !wasClosed()) {
+    notice.hidden = false;
+
+    // Room at the end of the page, so the notice never hides the content or the focused element.
+    const reserve = (height: string) => {
+      document.body.style.paddingBottom = height;
+      document.documentElement.style.scrollPaddingBottom = height;
+    };
+    const observer = new ResizeObserver(() => reserve(`${notice.offsetHeight}px`));
+    observer.observe(notice);
+
+    notice.querySelector("button")!.addEventListener("click", () => {
+      observer.disconnect();
+      notice.hidden = true;
+      reserve("");
+      try {
+        localStorage.setItem(STORAGE_KEY, "closed");
+      } catch {
+        // Nothing to do: the notice comes back on the next page.
+      }
+    });
+  }
+</script>
