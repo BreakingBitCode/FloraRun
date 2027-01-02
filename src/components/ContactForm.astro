@@ -1,5 +1,6 @@
 ---
 import { CONTACT_LIMITS } from "../lib/contact";
+import { OWNER } from "../lib/legal";
 
 interface Props {
   /** Public Cloudflare Turnstile site key. */
@@ -111,7 +112,14 @@ const error = "text-flora-magenta-dark mt-1.5 text-sm font-semibold";
     ></p>
   </div>
 
-  <p class="mt-6 text-sm">Usaremos tus datos solo para responder a tu consulta.</p>
+  <p class="mt-6 text-sm">
+    Al pulsar «Enviar» consientes que usemos tus datos solo para responder a tu consulta.
+    Responsable: {OWNER.name}. Tus derechos y más información en la{" "}
+    <a href="/privacidad/" target="_blank" class="font-semibold underline">
+      política de privacidad
+    </a>
+    .
+  </p>
 </form>
 
 <script>

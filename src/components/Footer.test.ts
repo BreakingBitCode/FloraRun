@@ -10,4 +10,6 @@ it("Footer names the organizer and the social account", async () => {
 
   expect(html).toContain("<footer");
   expect(html).toMatch(/Organiza\s+Los Alamines\s+·\s+@floraruncieza/);
+  expect(html).toContain('href="/aviso-legal/"');
+  expect(html).toContain('href="/privacidad/"');
 });
