@@ -3,22 +3,23 @@
 // analytics, ads or third-party embeds would require asking before loading them.
 ---
 
+<!-- A slim bar on phones and a corner card from md up, so it leaves the signup button free. -->
 <section
   data-cookie-notice
   hidden
   aria-label="Aviso de cookies"
-  class="text-flora-ink fixed inset-x-0 bottom-0 z-50 bg-white shadow-[0_-4px_20px_rgb(0_0_0/0.35)]"
+  class="text-flora-ink fixed inset-x-0 bottom-0 z-50 bg-white shadow-[0_0_20px_rgb(0_0_0/0.35)] md:right-4 md:bottom-4 md:left-auto md:max-w-sm"
 >
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3">
-    <p class="flex-1 basis-64 text-sm">
-      No usamos cookies de publicidad ni de analítica, solo almacenamiento técnico necesario.{" "}
+  <div class="flex items-center gap-3 px-3 py-2 md:p-4">
+    <p class="flex-1 text-xs leading-snug md:text-sm">
+      Sin publicidad ni analítica.{" "}
       <a href="/cookies/" class="font-semibold underline">
         Más sobre las cookies
       </a>
     </p>
     <button
       type="button"
-      class="bg-flora-magenta-dark font-display hover:bg-flora-magenta focus-visible:outline-flora-ink cursor-pointer px-6 py-2 text-lg font-black text-white uppercase focus-visible:outline-3 focus-visible:outline-offset-2"
+      class="bg-flora-magenta-dark font-display hover:bg-flora-magenta focus-visible:outline-flora-ink cursor-pointer px-3 py-1.5 text-base font-black text-white uppercase focus-visible:outline-3 focus-visible:outline-offset-2"
     >
       Entendido
     </button>
@@ -41,18 +42,39 @@
   if (notice && !wasClosed()) {
     notice.hidden = false;
 
-    // Room at the end of the page, so the notice never hides the content or the focused element.
-    const reserve = (height: string) => {
-      document.body.style.paddingBottom = height;
-      document.documentElement.style.scrollPaddingBottom = height;
+    // While it is open: room at the end of the page, and the keyboard focus is kept above it.
+    const reserve = (space: string) => {
+      document.body.style.paddingBottom = space;
+      document.documentElement.style.scrollPaddingBottom = space;
     };
-    const observer = new ResizeObserver(() => reserve(`${notice.offsetHeight}px`));
+    const observer = new ResizeObserver(() =>
+      reserve(`${window.innerHeight - notice.getBoundingClientRect().top}px`),
+    );
     observer.observe(notice);
 
+    // Browsers don't scroll to a focused element that is only partly covered. Keyboard focus only:
+    // scrolling on a mouse press would move the link before the click lands.
+    const keepVisible = ({ target }: FocusEvent) => {
+      if (!(target instanceof HTMLElement) || notice.contains(target)) return;
+      if (!target.matches(":focus-visible")) return;
+      requestAnimationFrame(() => target.scrollIntoView({ block: "nearest" }));
+    };
+    document.addEventListener("focusin", keepVisible);
+
     notice.querySelector("button")!.addEventListener("click", () => {
+      const hadFocus = notice.contains(document.activeElement);
       observer.disconnect();
+      document.removeEventListener("focusin", keepVisible);
       notice.hidden = true;
       reserve("");
+
+      // Otherwise the focus would be lost with the hidden button.
+      const main = document.querySelector("main");
+      if (hadFocus && main) {
+        main.tabIndex = -1;
+        main.style.outline = "none";
+        main.focus({ preventScroll: true });
+      }
       try {
         localStorage.setItem(STORAGE_KEY, "closed");
       } catch {

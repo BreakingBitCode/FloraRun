@@ -28,16 +28,32 @@ const browsers = [
   <ul>
     <li>
       <strong>florarun-cookie-notice</strong> (almacenamiento local, propio): recuerda que has
-      cerrado el aviso de cookies. Permanece hasta que borres los datos del navegador.
+      cerrado el aviso de cookies. Permanece hasta que borres los datos del navegador; algunos
+      navegadores lo eliminan antes.
     </li>
   </ul>
 
   <h2>Terceros</h2>
   <p>
     Al acercarte al formulario de contacto se carga Turnstile, de Cloudflare, que comprueba que el
-    mensaje no lo envía un robot. Puede usar el almacenamiento de tu navegador para esa
-    comprobación. Según Cloudflare, Turnstile solo crea la cookie <strong>cf_clearance</strong> si
-    se activa una opción adicional («pre-clearance») que esta web no usa. Más información en su{" "}
+    mensaje no lo envía un robot. Guarda en tu navegador:
+  </p>
+  <ul>
+    <li>
+      <strong>cf.turnstile.u</strong> (almacenamiento local de challenges.cloudflare.com): permanece
+      hasta que borres los datos del navegador; algunos navegadores lo eliminan antes.
+    </li>
+  </ul>
+  <p>
+    Turnstile solo crea la cookie <strong>cf_clearance</strong> si se activa una opción adicional,
+    el{" "}
+    <a
+      href="https://developers.cloudflare.com/cloudflare-challenges/concepts/clearance/"
+      rel="noopener noreferrer"
+    >
+      «pre-clearance»
+    </a>
+    , que esta web no usa. Sobre el tratamiento de datos, consulta el{" "}
     <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener noreferrer">
       anexo de privacidad de Turnstile
     </a>
@@ -48,10 +64,12 @@ const browsers = [
     de cookies.
   </p>
 
-  <h2>Por qué no te pedimos consentimiento</h2>
+  <h2>Consentimiento</h2>
   <p>
-    Lo anterior es técnico y necesario para prestar lo que pides, por lo que está exento de
-    consentimiento (art. 22.2 de la Ley 34/2002, LSSI-CE). Por eso el aviso es solo informativo.
+    Usamos este almacenamiento para que la web y el formulario funcionen de forma segura, por lo que
+    entendemos que está exento de consentimiento (art. 22.2 de la Ley 34/2002, LSSI-CE) y el aviso
+    es solo informativo. Cloudflare, además, usa datos técnicos de tu navegador como responsable
+    propio para mejorar su detección de robots.
   </p>
 
   <h2>Cómo borrarlo o bloquearlo</h2>
