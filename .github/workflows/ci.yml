@@ -42,3 +42,49 @@ jobs:
           path: playwright-report/
           if-no-files-found: ignore
           retention-days: 7
+
+  # Publishes main to production once it is validated. Off until the repository variable
+  # AUTO_DEPLOY is "true": see "Despliegue automático" in README.md.
+  deploy:
+    needs: validate
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the Cloudflare credentials, and should only accept the main branch.
+    environment:
+      name: production
+      url: https://florarun.es
+    # One deploy at a time, and never interrupted.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # A slower run of an older commit must not overwrite a newer one.
+      - name: Check this is still the tip of main
+        id: main
+        shell: bash
+        run: |
+          tip="$(git ls-remote origin refs/heads/main | cut -f1)"
+          echo "tip=$tip" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        if: steps.main.outputs.tip == github.sha
+        run: pnpm run deploy
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

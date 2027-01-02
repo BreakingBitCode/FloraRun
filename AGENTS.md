@@ -40,6 +40,8 @@ tokens (`flora-*`) in `src/styles/global.css`. Event data lives in `src/lib/even
   simulated email). E2E tests mock both the API and Turnstile.
 - The repo is public: `TURNSTILE_SECRET_KEY` and `CONTACT_TO` (the destination address) are Worker
   secrets. Never write them in a committed file. `pnpm run deploy` goes to production: ask first.
+  When the repository variable `AUTO_DEPLOY` is `true`, merging into `main` deploys too: ask before
+  merging.
 - Pre-commit hook (Husky + lint-staged) runs ESLint --fix + Prettier on staged files.
 
 ## Before finishing a task
