@@ -92,8 +92,8 @@ Para activarlo, en GitHub → **Settings**:
 1. **Environments** → crea `production` y, en _Deployment branches_, permite solo `main`. Si quieres
    aprobar cada despliegue, añade _Required reviewers_.
 2. En ese environment, añade los secretos `CLOUDFLARE_API_TOKEN` (plantilla _Edit Cloudflare
-   Workers_, limitado a la cuenta y la zona de la web) y `CLOUDFLARE_ACCOUNT_ID`, y la variable
-   `PUBLIC_TURNSTILE_SITE_KEY`.
+   Workers_ sin los permisos de KV ni de R2, que la web no usa, y limitado a su cuenta y su zona) y
+   `CLOUDFLARE_ACCOUNT_ID`, y la variable `PUBLIC_TURNSTILE_SITE_KEY`.
 3. **Secrets and variables → Actions → Variables** → crea la variable de repositorio `AUTO_DEPLOY`
    con el valor `true`.
 
@@ -101,8 +101,14 @@ Para activarlo, en GitHub → **Settings**:
 despliegue se detiene, con la CI en rojo, si falta la clave de Turnstile o algún dato legal en
 `src/lib/legal.ts`.
 
-**Volver atrás:** `pnpm exec wrangler rollback` recupera la versión anterior al momento. Después
-revierte el cambio en `main` con una PR, o el siguiente despliegue lo publicará de nuevo.
+### Volver atrás
+
+1. Pon `AUTO_DEPLOY` en `false` y cancela las ejecuciones de CI de `main` en curso o en espera.
+2. `pnpm exec wrangler deployments list` y localiza la última versión buena. Las publicadas por la CI
+   llevan el commit como mensaje.
+3. `pnpm exec wrangler rollback <version-id>`.
+4. Revierte el cambio en `main` con una PR y vuelve a poner `AUTO_DEPLOY` en `true`. Reactivarlo no
+   publica nada: hace falta otro push o `pnpm run deploy`.
 
 ## Stack
 

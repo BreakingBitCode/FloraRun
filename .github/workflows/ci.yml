@@ -55,10 +55,12 @@ jobs:
     environment:
       name: production
       url: https://florarun.es
-    # One deploy at a time, and never interrupted.
+    # One deploy at a time, and never interrupted. Every run waits its turn: with a single pending
+    # slot, a late older commit would cancel the newer one and then skip itself.
     concurrency:
       group: deploy-production
       cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,10 +83,20 @@ jobs:
           tip="$(git ls-remote origin refs/heads/main | cut -f1)"
           echo "tip=$tip" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy
+      - name: Report a skipped deploy
+        if: steps.main.outputs.tip != github.sha
+        run: echo "::warning::Nothing deployed, main has moved to ${{ steps.main.outputs.tip }}"
+
+      # Built without the Cloudflare credentials, so the build dependencies can't read them.
+      - name: Build
         if: steps.main.outputs.tip == github.sha
-        run: pnpm run deploy
+        run: pnpm build && pnpm run deploy:guard
         env:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+
+      - name: Deploy
+        if: steps.main.outputs.tip == github.sha
+        run: pnpm exec wrangler deploy --message "$GITHUB_SHA"
+        env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
